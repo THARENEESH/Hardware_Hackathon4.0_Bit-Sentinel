@@ -1,0 +1,21 @@
+{
+    "model_name": "Random Forest",
+    "number_of_trees": 100,
+    "features": [
+        "acs_output_mv",
+        "current_change_a",
+        "gpio_voltage_mv",
+        "rpm",
+        "vibration_rms",
+        "temperature"
+    ],
+    "classes": [
+        "Normal",
+        "Moderate_Blunt",
+        "Warning_Broken"
+    ],
+    "accuracy": 0.9833333333333333,
+    "balanced_accuracy": 0.9831349206349206,
+    "roc_auc": 0.998918823022084,
+    "sklearn_version": "1.9.0"
+}
