@@ -178,7 +178,7 @@ class BridgeHandler(BaseHTTPRequestHandler):
                 "fft_peak_hz": 200.0,
                 "fft_energy": round((rms_val ** 2) * 10.0, 1),
                 "tilt_deg": 0.15,
-                "temperature": round(float(raw.get("temperature", raw.get("temp_c", raw.get("temperature_c", 0.0)))), 1),
+                "temperature": round(float(row.get("temperature", row.get("temp_c", row.get("temperature_c", 0.0)))), 1),
                 "cycle_time_s": round(float(row["time_s"]), 2),
                 "pred": pred,
                 "conf": round(conf, 2),
