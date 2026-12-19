@@ -1,70 +1,107 @@
-# DrillGuard — Drill Bit Wear & Breakage Detection
+# Bit Sentinel — CNC Drill Bit Wear & Breakage Detection
 
-Real-time retrofit monitoring system for PCB manufacturing and CNC drilling that detects **progressive drill bit wear (bluntness)** and **sudden breakage** using sensor fusion and Edge Machine Learning.
-
----
-
-## Hardware Stack
-- **MCU:** Glyph ESP32-S3 (Wi-Fi & Bluetooth, BMS)
-- **Vibration & Tilt:** MPU-6050 (3-axis accelerometer + gyro, I²C)
-- **Motor Load:** Analog Current Sensor (ADC)
-- **Cycle Gating & Timing:** IR Sensor (detects active downward drilling & hole count)
-- **Local Alerts:** 0.96" OLED Display (I²C), 5mm Red & Green LEDs, Buzzer (driven via BC847BT1G + resistors), optional NAU8325 I²S Audio Amplifier
+**Bit Sentinel** is an industrial IoT predictive maintenance system for PCB and CNC drilling machines. It combines real-time ESP32-S3 sensor telemetry, Firebase Realtime Database, a trained Random Forest classifier (`drill_model.pkl`), and a live web dashboard to detect drill-bit wear and breakage before catastrophic failure.
 
 ---
 
-## Project Structure
-- `generate_dataset.py` — Generates `cnc_drill_synthetic_1000.csv` (1,000 labeled holes: `Healthy`, `Blunt_Resharpen`, `Broken_Replace`).
-- `train_model.py` — Cleans data, runs `SimpleImputer` + `StandardScaler` preprocessing, 5-fold cross-validation, trains a `RandomForestClassifier`, and exports:
-  - `drill_model.pkl` (Python pipeline for the dashboard backend)
-  - `trained_model/random_forest_model.pkl`, `trained_model/training_report.txt`, `trained_model/feature_importance.png`
-  - `esp32_inference/drill_model.h` (standalone C header for ESP32-S3)
-- `bridge.py` — Serves the dashboard (`/`) and live ML predictions (`/api/telemetry`) from Firebase Realtime Database (`.env`) or CSV fallback, with **auto-calibration** and **sensor-offline protection**.
-- `.env` — Stores `FIREBASE_URL` for live sensor streaming.
-- `run.js` — Single-command launcher to start the backend and open the dashboard.
-- `dashboard/index.html` — Real-time operator dashboard.
-- `esp32_inference/esp32_inference.ino` — Arduino/ESP32-S3 firmware for on-device inference.
+## 1. Problem Statement
+
+In PCB manufacturing and CNC machining, drill bits degrade over hundreds of holes due to abrasive wear, heat buildup, and mechanical chatter:
+- **Running a blunt bit** causes burrs, resin smear, thermal damage, and out-of-tolerance hole diameters.
+- **Unexpected bit breakage** ruins expensive PCBs, damages workpieces, and causes unplanned machine downtime.
+- **Fixed-schedule replacement** wastes usable tool life when bits are replaced too early.
+
+Bit Sentinel solves this by continuously monitoring vibration, motor current, spindle RPM, and temperature, classifying the bit into **Healthy**, **Blunt (Resharpen Soon)**, or **Broken / Severe Wear (Stop & Replace)** in real time.
 
 ---
 
-## Quick Start
+## 2. Target Users
 
-### 1. Train the Model
-```powershell
-pip install -r requirements.txt
-python generate_dataset.py
-python train_model.py
+- **PCB & CNC Machine Operators:** Need clear, color-coded health status (`Healthy` / `Blunt` / `Broken`), remaining-hole estimates, and immediate stop alerts.
+- **Maintenance & Tooling Engineers:** Need wear trends, sharpening schedules, and replacement logs to optimize bit life.
+- **Manufacturing / Quality Supervisors:** Need fleet-wide comparison, cut-quality risk indicators (burn, burr, deflection), and downtime prevention.
+
+---
+
+## 3. System Architecture
+
+1. **Edge Sensing (ESP32-S3):** Reads vibration, motor current, RPM, and temperature; drives local OLED + LED/buzzer alerts; uploads telemetry to Firebase RTDB (or `app.py` `/api/data`).
+2. **Cloud / Local Bridge (`bridge.py`):** Polls Firebase RTDB (`sensor_readings`), calibrates raw sensor values, runs inference with `drill_model.pkl`, and serves `/api/telemetry` + the dashboard (`/`).
+3. **ML Pipeline (`train_model.py`, `generate_v2.py`):** Trains a Random Forest classifier on 6 features (`acs_output_mv`, `current_change_a`, `gpio_voltage_mv`, `rpm`, `vibration_rms`, `temperature`) and exports `drill_model.pkl` + C header (`esp32_inference/drill_model.h`).
+4. **Web Dashboard (`dashboard/index.html`):** Displays live machine status, real-time charts, cut-quality risks, fleet comparison, alerts, and maintenance tracking.
+
+---
+
+## 4. Wiring & Bill of Materials (BOM)
+
+### Bill of Materials
+
+| Component | Qty | Role | Interface / Notes |
+| --- | --- | --- | --- |
+| **ESP32-S3** | 1 | Main microcontroller & Wi-Fi | 3.3V logic, I2C, ADC, GPIO |
+| **MPU-6050** | 1 | 3-axis accelerometer / vibration RMS | I2C (`0x68`), 3.3V |
+| **ACS712** | 1 | Motor current sensor | Analog (`acs_output_mv`) |
+| **IR Speed Sensor** | 1 | Spindle RPM & hole cycle detection | Digital GPIO |
+| **Temperature Sensor** | 1 | Spindle / bit housing temperature (°C) | Analog / 1-Wire / I2C |
+| **0.96" OLED Display** | 1 | Local status & readings | I2C (`0x3C`) |
+| **Buzzer + Red/Green LEDs** | 1 set | Local audible & visual alerts | GPIO via BC847 + resistors |
+| **BC847 Transistor + Resistors** | 1 set | Buzzer / LED driver circuit | Discrete |
+| **Custom PCB** | 1 | `HARDWARE_HACKATHON_4.kicad_pcb` | KiCad schematic & layout included |
+
+### Wiring Summary (ESP32-S3)
+
+| Signal | ESP32-S3 Pin | Connected To |
+| --- | --- | --- |
+| **I2C SDA / SCL** | `GPIO 8` / `GPIO 9` (or board I2C) | MPU-6050 (`0x68`) + 0.96" OLED (`0x3C`) |
+| **Current Sensor** | `ADC` (`GPIO 1` / `GPIO 2`) | ACS712 `OUT` (via voltage divider if 5V) |
+| **IR RPM Sensor** | `GPIO` (Interrupt) | IR sensor `DO` |
+| **Alert Outputs** | `GPIO` | BC847 base -> Buzzer, Red/Green LEDs |
+| **Power** | `5V` / `3.3V` / `GND` | Regulated supply + common ground |
+
+---
+
+## 5. Build & Run Steps
+
+### Prerequisites
+- **Python 3.10+** (`pip install -r requirements.txt`)
+- **Node.js 18+** (for `node run.js`)
+- **Arduino IDE / PlatformIO** (for flashing `esp32_inference/esp32_inference.ino`)
+
+### Step 1: Configure Environment
+Create a `.env` file in `d:\pcb\` (ignored by git):
+```env
+FIREBASE_URL=https://your-project-default-rtdb.firebaseio.com/.json
 ```
 
-### 2. Run the Dashboard (Single Command)
+### Step 2: Generate Dataset & Train the ML Model
+```powershell
+python generate_v2.py
+python train_model.py
+```
+This generates `drillguard_v2_1500.csv`, trains `drill_model.pkl`, and outputs evaluation metrics + `trained_model/` artifacts.
+
+### Step 3: Start the Dashboard & Bridge
 ```powershell
 node run.js
 ```
-Open **http://localhost:8000** in your browser.
-
-### 3. Connect Firebase (Optional)
-Add your Firebase Realtime Database URL to `.env`:
-```env
-FIREBASE_URL=https://your-project-default-rtdb.firebaseio.com/sensors.json
+Or run the Python bridge directly:
+```powershell
+python bridge.py
 ```
-Then run `node run.js`. If sensors are offline or disconnected, predictions pause automatically.
+Open **`http://localhost:8000`** in your browser.
 
-### 4. Flash ESP32-S3
-Open `esp32_inference/esp32_inference.ino` in Arduino IDE (with `esp32_inference/drill_model.h` in the same folder) and upload to your **Glyph ESP32-S3**.
+### Optional: Local Flask Receiver (`app.py`)
+If posting directly from ESP32 over local Wi-Fi without Firebase:
+```powershell
+python app.py
+```
+Open **`http://localhost:5000`** (ESP32 posts JSON to `POST /api/data`).
 
 ---
 
-## Calculations & Formulas
+## 6. Limitations
 
-| Parameter | Formula | Purpose |
-| :--- | :--- | :--- |
-| **Chip Load** | $\text{Feed Rate} / (\text{RPM} \times \text{Flutes})$ | Detects rubbing (too low) or deflection (too high) |
-| **Vibration RMS** | $\sqrt{\frac{1}{N}\sum (a_i - \bar{a})^2}$ | Overall vibration energy (wear & chatter) |
-| **Vibration Peak** | $\max(\|a_i - \bar{a}\|)$ | Maximum shock impact |
-| **Crest Factor** | $\text{Vib Peak} / \text{Vib RMS}$ | Spikiness of impacts |
-| **Kurtosis** | $\frac{\frac{1}{N}\sum (a_i - \bar{a})^4}{\sigma^4}$ | Jumps sharply on sudden bit breakage |
-| **FFT Band Energy** | $\text{Vib RMS}^2 \times 10$ | High-frequency rubbing/chatter energy |
-| **Cycle-Time Variance** | $(\frac{\text{Drill Time}}{\text{Baseline Time}} - 1) \times 100\%$ | Flags slow/rubbing downward plunges |
-| **Tool Health Index** | $100 - 12(\text{RMS Drift}) - 9(\text{Curr Drift}) - 0.35(\text{Time Var}) - 55(\text{Broken})$ | 0–100% overall bit health score |
-| **Time to Blunt (RUL)** | $\frac{\text{Life Limit} - \text{Holes Used}}{\text{Material} \times \text{Operating} \times \text{Sensor Factor}} \times \frac{\text{Drill Time}}{60}$ | Estimated minutes until resharpening needed |
-
+- **Synthetic Training Data:** `drillguard_v2_1500.csv` is calibrated synthetic data; real-world CNC/PCB spindle noise, material variations (FR-4 vs. aluminum), and bit diameters require collecting labeled real-machine data for production accuracy.
+- **Estimated Metrics:** Remaining holes, time-to-blunt, and cut-quality risks (burn, burr, deflection) are heuristic estimates derived from sensor readings—not direct optical inspection.
+- **Single Live Cell:** `DR-01` streams live Firebase/ML telemetry; `DR-02`–`DR-04` in the comparison view are simulated reference cells.
+- **Network Dependency:** Live cloud mode requires active Wi-Fi and Firebase RTDB access; use `app.py` for offline local-network testing.
