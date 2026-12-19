@@ -62,10 +62,12 @@ bit-sentinel/
 │   │       ├── bit_sentinel.kicad_pcb
 │   │       └── bit_sentinel.kicad_sch
 │   └── images/
-│       ├── hardware_setup_1.jpg
-│       ├── hardware_setup_2.jpg
-│       ├── hardware_setup_3.jpg
-│       └── hardware_setup_4.jpg
+│       ├── prototype/
+│       │   ├── hardware_setup_1.jpg
+│       │   ├── hardware_setup_2.jpg
+│       │   └── hardware_setup_3.jpg
+│       └── setup/
+│           └── hardware_setup_4.jpg
 ├── esp32_inference/
 │   ├── esp32_inference.ino    # ESP32-S3 Arduino sketch
 │   └── drill_model.h          # Exported C model header for on-device inference
