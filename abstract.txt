@@ -1,0 +1,25 @@
+BIT SENTINEL — CNC & PCB DRILL BIT WEAR AND BREAKAGE DETECTION
+====================================================================
+
+ABSTRACT
+
+In PCB manufacturing and CNC drilling operations, drill-bit degradation and
+unexpected breakage cause scrapped boards, poor hole quality (burrs, resin
+smear, thermal damage), and unplanned machine downtime. Traditional fixed-
+schedule bit replacement either wastes usable tool life or fails to catch
+sudden chatter and breakage in real time.
+
+Bit Sentinel is an industrial IoT predictive maintenance system that monitors
+drill-bit health in real time using an ESP32-S3 edge node, multi-sensor
+telemetry, machine learning, and a live web dashboard. The hardware node
+captures spindle vibration (MPU-6050), motor current (ACS712), spindle RPM
+(IR sensor), and temperature, while providing immediate local feedback via
+an OLED display, status LEDs, and a buzzer on a custom KiCad PCB.
+
+Sensor readings are streamed to Firebase Realtime Database (or a local Flask
+endpoint), calibrated by a Python ML bridge, and classified using a trained
+Random Forest model into three actionable states: Normal (Continue Drilling),
+Moderate_Blunt (Resharpen Soon), and Warning_Broken (Stop & Replace). The
+Bit Sentinel web dashboard visualizes live sensor trends, cut-quality risk
+indicators, fleet comparisons, alerts, and bit-life maintenance forecasts,
+enabling operators to prevent tool failure before it happens.

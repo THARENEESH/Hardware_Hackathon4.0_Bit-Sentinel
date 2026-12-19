@@ -38,6 +38,7 @@ Bit Sentinel solves this by continuously monitoring vibration, motor current, sp
 
 ```text
 bit-sentinel/
+├── abstract.txt               # Project abstract
 ├── app.py                     # Standalone Flask receiver (port 5000) for direct ESP32 POSTs
 ├── bridge.py                  # Firebase RTDB poller, calibration, ML inference & HTTP server (port 8000)
 ├── run.js                     # Node.js launcher for bridge.py
