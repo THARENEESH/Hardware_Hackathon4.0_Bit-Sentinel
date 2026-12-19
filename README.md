@@ -32,6 +32,42 @@ Bit Sentinel solves this by continuously monitoring vibration, motor current, sp
 
 ---
 
+## Project File Structure
+
+```text
+bit-sentinel/
+├── app.py                     # Standalone Flask receiver (port 5000) for direct ESP32 POSTs
+├── bridge.py                  # Firebase RTDB poller, calibration, ML inference & HTTP server (port 8000)
+├── run.js                     # Node.js launcher for bridge.py
+├── generate_v2.py             # Generates calibrated 1,500-row dataset (drillguard_v2_1500.csv)
+├── train_model.py             # Trains Random Forest model & exports drill_model.pkl + C header
+├── predict.py                 # Standalone CLI prediction script
+├── drill_model.pkl            # Trained Random Forest model
+├── drillguard_v2_1500.csv     # Calibrated 1,500-row training dataset (8 columns)
+├── requirements.txt           # Python dependencies
+├── README.md                  # Project overview, BOM, wiring, build steps & limitations
+├── dashboard/
+│   ├── index.html             # Bit Sentinel web dashboard UI
+│   └── logo.png               # Dashboard & tab icon logo
+├── docs/
+│   ├── ARCHITECTURE.md        # System data flow & repository structure
+│   └── MODEL.md               # ML model features, classes, metrics & artifacts
+├── esp32_inference/
+│   ├── esp32_inference.ino    # ESP32-S3 Arduino sketch
+│   └── drill_model.h          # Exported C model header for on-device inference
+├── hardware/
+│   ├── HARDWARE_HACKATHON_4.kicad_pcb
+│   ├── HARDWARE_HACKATHON_4.kicad_sch
+│   └── ...                    # Hardware photos & PCB files
+└── trained_model/
+    ├── random_forest_model.pkl
+    ├── model_metadata.json
+    ├── training_report.txt
+    └── feature_importance.png
+```
+
+---
+
 ## 4. Wiring & Bill of Materials (BOM)
 
 ### Bill of Materials
