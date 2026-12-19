@@ -1,0 +1,27 @@
+{
+  "schema_version": "3.0.0",
+  "view": "lld",
+  "revision": "84e7c69141c83e31034ec224afe88a9a",
+  "graph_version": 3,
+  "generated_at_ms": 1797568266019,
+  "mermaid": "flowchart TD\n  subgraph AcquireTask[\"dg_acquire task\"]\n    a_wait[\"Wait for sample-timer notification<br/>firmware/platforms/esp32/drillguard_port.c: …\"]\n    a_read[\"Read RPM, cycle input, ADC, and MPU sample<br/>firmware/platforms/esp32/drillguard_…\"]\n    a_queue[\"Queue sample for processing<br/>firmware/platforms/esp32/drillguard_port.c: dg_acqu…\"]\n    a_snapshot[\"Read latest result and check safety conditions<br/>firmware/platforms/esp32/drillgu…\"]\n    a_valid{\"Is the sample and latest result safe? — firmware/platforms/esp32/drillguard_por…\"}\n    a_alert[\"Drive LEDs and buzzer from selected state<br/>firmware/platforms/esp32/drillguard_p…\"]\n    a_recover[\"Advance sensor or OLED recovery, or display update<br/>firmware/platforms/esp32/dri…\"]\n    a_wait --> a_read\n    a_read --> a_queue\n    a_queue --> a_snapshot\n    a_snapshot --> a_valid\n    a_valid -->|yes| a_alert\n    a_valid -->|no, use abnormal alarm state| a_alert\n    a_alert --> a_recover\n    a_recover -->|next 5 ms timer notification| a_wait\n  end\n\n  subgraph ProcessTask[\"dg_process task\"]\n    p_receive[\"Receive queued acquisition record<br/>firmware/platforms/esp32/drillguard_port.c: d…\"]\n    p_feed[\"Update calibration, features, cycles, and state<br/>firmware/modules/drillguard.c: …\"]\n    p_ready{\"Is a result or event ready to publish? — firmware/platforms/esp32/drillguard_po…\"}\n    p_snapshot[\"Publish result snapshot<br/>firmware/platforms/esp32/drillguard_port.c: dg_process_…\"]\n    p_receive --> p_feed\n    p_feed --> p_ready\n    p_ready -->|yes| p_snapshot\n    p_ready -->|no| p_receive\n    p_snapshot --> p_receive\n  end\n\n  subgraph CommsTask[\"dg_comms task\"]\n    c_wait[\"Service USB communications<br/>firmware/platforms/esp32/drillguard_port.c: dg_comms…\"]\n    c_command{\"Was a USB command received? — firmware/platforms/esp32/drillguard_port.c: dg_co…\"}\n    c_apply[\"Apply command to processing context<br/>firmware/platforms/esp32/drillguard_port.c:…\"]\n    c_reply[\"Send command acknowledgment or telemetry over USB<br/>firmware/platforms/esp32/dril…\"]\n    c_wait --> c_command\n    c_command -->|yes| c_apply\n    c_apply --> c_reply\n    c_command -->|no| c_reply\n    c_reply --> c_wait\n  end",
+  "title": "Low-Level Design (Firmware Workflow)",
+  "node_notes": {
+    "c_apply": "Received commands are applied through the portable command handler rather than changing hardware directly. firmware/modules/drillguard.c implements command policy in dg_command.",
+    "c_wait": "The communications task services the USB Serial/JTAG connection. Its task entry and USB ownership are in dg_comms_task in drillguard_port.c.",
+    "a_wait": "The acquisition task blocks until the timer notifies it to sample. drillguard_port.c defines the notification wait in dg_acquire_task, and app_config.h sets the sample interval to 5000 microseconds.",
+    "a_valid": "This decision selects the result state or abnormal state based on the acquisition safety checks. The conditional and stale-result handling are in dg_acquire_task.",
+    "c_command": "This branch distinguishes received USB commands from iterations without a command. Command buffering and the communications task are implemented in drillguard_port.c.",
+    "p_receive": "The processing task receives acquisition records for portable analysis. The task loop and sample queue are owned by dg_process_task in drillguard_port.c.",
+    "c_reply": "The communications path sends acknowledgments and telemetry over USB Serial/JTAG. The USB handling and task ownership are in dg_comms_task in drillguard_port.c.",
+    "p_snapshot": "A processed result is made available to acquisition and communications through the snapshot queue. The queue publication is handled by dg_process_task in drillguard_port.c.",
+    "a_queue": "The acquisition task places each record on the sample queue without waiting and accounts for queue drops. This handoff is implemented in dg_acquire_task.",
+    "a_read": "This step samples RPM, the cycle input, ADC current, and MPU acceleration. The sensor reads and validity flags are implemented in dg_acquire_task in drillguard_port.c.",
+    "a_snapshot": "The task obtains the latest processed snapshot and checks sensor validity, timing, calibration readiness, result freshness, and critical current. These checks appear in dg_acquire_task.",
+    "p_ready": "The processing path distinguishes results or events that should be published from samples that only update internal state. The processing task and its queue policy are in dg_process_task in drillguard_port.c.",
+    "a_alert": "The selected state is converted into green, red, and buzzer GPIO levels. firmware/platforms/esp32/drillguard_port.c implements that output policy in dg_alert.",
+    "p_feed": "The analysis consumes a sample and updates calibration, signal features, cycle tracking, and state. firmware/modules/drillguard.c implements these decisions in dg_feed.",
+    "a_recover": "The task advances bounded I2C recovery when devices are unavailable and updates the OLED when ready. The recovery and display routines are dg_recover and dg_display in drillguard_port.c."
+  },
+  "authored_by_model": true
+}

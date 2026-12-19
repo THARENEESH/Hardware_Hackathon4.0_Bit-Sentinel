@@ -1,0 +1,2381 @@
+{
+  "schema_version": "2.1.0",
+  "id": "pir_drillguard",
+  "revision": "84e7c69141c83e31034ec224afe88a9a",
+  "provenance": {
+    "project_path": "D:\\frimgen\\projects\\my_firmware\\drillguard",
+    "chat_id": "ecbf34a0-45a8-4b61-869e-365d3b2331ca",
+    "revision": "84e7c69141c83e31034ec224afe88a9a",
+    "generated_at_ms": 1797568200223,
+    "analyzer_version": "pir_maker-static-0.15.1",
+    "analyzed_files": [
+      "CMakeLists.txt",
+      "firmware/app/app.c",
+      "firmware/app/app.h",
+      "firmware/bsp/board.c",
+      "firmware/bsp/board.h",
+      "firmware/configs/app_config.h",
+      "firmware/configs/build_config.h",
+      "firmware/configs/feature_config.h",
+      "firmware/configs/platform_config.h",
+      "firmware/interfaces/drillguard_port.h",
+      "firmware/modules/drillguard.c",
+      "firmware/modules/drillguard.h",
+      "firmware/osal/osal.h",
+      "firmware/platforms/esp32/drillguard_port.c",
+      "firmware/platforms/esp32/osal_freertos.c",
+      "firmware/utils/helpers/helpers.c",
+      "firmware/utils/helpers/helpers.h",
+      "firmware/utils/logger/logger.c",
+      "firmware/utils/logger/logger.h",
+      "main/CMakeLists.txt",
+      "main/entry.c",
+      "main/firmgen_sources.cmake",
+      "sdkconfig",
+      "sdkconfig.defaults"
+    ],
+    "file_hashes": {
+      "firmware/modules/drillguard.h": "7eab4ad14e82fabd96ee3c1bbec00dc7",
+      "firmware/bsp/board.h": "bec68819f978ab7c903d5b8d55121e3b",
+      "firmware/utils/logger/logger.h": "2c284c641c88c6a4fff52db62e8d1ea5",
+      "firmware/configs/feature_config.h": "08ef51c6dfb8aa157bd736ea8388e0ba",
+      "firmware/modules/drillguard.c": "2c9b3a34e77320b1e4b0f4fdc93a5c9b",
+      "firmware/utils/helpers/helpers.c": "914568ab7415fec17e74f306cbb5ae09",
+      "main/CMakeLists.txt": "545f374174a7229b3ecb9f9c2180db6e",
+      "firmware/utils/logger/logger.c": "8e992fef35c9a4678ec38e60902d741d",
+      "firmware/configs/build_config.h": "dd997e9a0a461df28c370a61963fd7e5",
+      "firmware/interfaces/drillguard_port.h": "7389c2be4cf109324d8cc7e21a3f61f5",
+      "main/firmgen_sources.cmake": "856b84351f174b1187f168321c00c26f",
+      "sdkconfig": "d0878f2e0d245a48b1eb279281e41347",
+      "sdkconfig.defaults": "c30560e2b1487df145b38e782be2a243",
+      "firmware/bsp/board.c": "e630056f89563be97755fb3703f3a541",
+      "firmware/app/app.h": "4f7c7c558d4b1279f13c6838604b49ee",
+      "CMakeLists.txt": "994095a33dffad854bf38bf14b990f38",
+      "main/entry.c": "86aaa3bc61772628c601798f4d9dea56",
+      "firmware/app/app.c": "1123a4deadd4cbf87102bbbed4b59563",
+      "firmware/osal/osal.h": "9e93e5096d971aa31beb162503c0e4f3",
+      "firmware/platforms/esp32/osal_freertos.c": "abb2b4effe2b05141f8dc46c450ad43c",
+      "firmware/configs/app_config.h": "ebf5ffa145f07f155bc30baae51edc30",
+      "firmware/utils/helpers/helpers.h": "ec8b635b7e5b55f8aeb8f47c3ff34312",
+      "firmware/platforms/esp32/drillguard_port.c": "0afdd86f0633484c15c079c08299edcc",
+      "firmware/configs/platform_config.h": "010b01144dbd2d3fb63f3053b158ab7a"
+    },
+    "board_id": "glyph-s3",
+    "target_chip": "esp32s3",
+    "config_hash": "sdkconfig.defaults:c30560e2b1487df145b38e782be2a243|sdkconfig:d0878f2e0d245a48b1eb279281e41347",
+    "feature_flags": "mode=hybrid;refine=true",
+    "platform": "esp32"
+  },
+  "approval": {
+    "status": "pending"
+  },
+  "nodes": [
+    {
+      "id": "boot",
+      "node_type": "system_init",
+      "label": "Boot / app_main",
+      "properties": {
+        "target": "esp32s3"
+      },
+      "source_refs": [
+        {
+          "file": "main/entry.c",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        }
+      ],
+      "sync": {
+        "state": "synced",
+        "last_synced_revision": "84e7c69141c83e31034ec224afe88a9a"
+      },
+      "ownership": {
+        "primary_files": [
+          "main/entry.c"
+        ]
+      },
+      "editable_fields": [
+        "log_level"
+      ],
+      "layer": "system",
+      "ai_summary": "Bootstraps firmware startup and initializes core subsystems.",
+      "confidence": 1.0,
+      "authority": "agent",
+      "semantic_tags": [],
+      "dependencies": []
+    },
+    {
+      "id": "current_gpio",
+      "node_type": "gpio_input",
+      "label": "CURRENT GPIO (GPIO 1, APP_CURRENT_GPIO)",
+      "properties": {
+        "pin": 1
+      },
+      "source_refs": [
+        {
+          "file": "firmware/configs/app_config.h",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        }
+      ],
+      "sync": {
+        "state": "synced",
+        "last_synced_revision": "84e7c69141c83e31034ec224afe88a9a"
+      },
+      "ownership": {
+        "primary_files": [
+          "firmware/configs/app_config.h"
+        ]
+      },
+      "editable_fields": [
+        "pin"
+      ],
+      "layer": "physical",
+      "ai_summary": "Reads GPIO 1 as an input signal.",
+      "confidence": 1.0,
+      "authority": "agent",
+      "semantic_tags": [],
+      "dependencies": []
+    },
+    {
+      "id": "rpm_gpio",
+      "node_type": "gpio_input",
+      "label": "RPM GPIO (GPIO 7, APP_RPM_GPIO)",
+      "properties": {
+        "pin": 7
+      },
+      "source_refs": [
+        {
+          "file": "firmware/configs/app_config.h",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        }
+      ],
+      "sync": {
+        "state": "synced",
+        "last_synced_revision": "84e7c69141c83e31034ec224afe88a9a"
+      },
+      "ownership": {
+        "primary_files": [
+          "firmware/configs/app_config.h"
+        ]
+      },
+      "editable_fields": [
+        "pin"
+      ],
+      "layer": "physical",
+      "ai_summary": "Reads GPIO 7 as an input signal.",
+      "confidence": 1.0,
+      "authority": "agent",
+      "semantic_tags": [],
+      "dependencies": []
+    },
+    {
+      "id": "cycle_gpio",
+      "node_type": "gpio_input",
+      "label": "CYCLE GPIO (GPIO 6, APP_CYCLE_GPIO)",
+      "properties": {
+        "pin": 6
+      },
+      "source_refs": [
+        {
+          "file": "firmware/configs/app_config.h",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        }
+      ],
+      "sync": {
+        "state": "synced",
+        "last_synced_revision": "84e7c69141c83e31034ec224afe88a9a"
+      },
+      "ownership": {
+        "primary_files": [
+          "firmware/configs/app_config.h"
+        ]
+      },
+      "editable_fields": [
+        "pin"
+      ],
+      "layer": "physical",
+      "ai_summary": "Reads GPIO 6 as an input signal.",
+      "confidence": 1.0,
+      "authority": "agent",
+      "semantic_tags": [],
+      "dependencies": []
+    },
+    {
+      "id": "green_gpio",
+      "node_type": "gpio_input",
+      "label": "GREEN GPIO (GPIO 15, APP_GREEN_GPIO)",
+      "properties": {
+        "pin": 15
+      },
+      "source_refs": [
+        {
+          "file": "firmware/configs/app_config.h",
+          "line": 13,
+          "confidence": 1.0,
+          "inferred_by": "static"
+        },
+        {
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 387,
+          "confidence": 1.0,
+          "inferred_by": "static"
+        }
+      ],
+      "sync": {
+        "state": "synced",
+        "last_synced_revision": "84e7c69141c83e31034ec224afe88a9a"
+      },
+      "ownership": {
+        "primary_files": [
+          "firmware/configs/app_config.h"
+        ]
+      },
+      "editable_fields": [
+        "pin"
+      ],
+      "layer": "physical",
+      "ai_summary": "Reads GPIO 15 as an input signal.",
+      "confidence": 1.0,
+      "authority": "agent",
+      "semantic_tags": [],
+      "dependencies": []
+    },
+    {
+      "id": "red_gpio",
+      "node_type": "gpio_input",
+      "label": "RED GPIO (GPIO 16, APP_RED_GPIO)",
+      "properties": {
+        "pin": 16
+      },
+      "source_refs": [
+        {
+          "file": "firmware/configs/app_config.h",
+          "line": 14,
+          "confidence": 1.0,
+          "inferred_by": "static"
+        },
+        {
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 387,
+          "confidence": 1.0,
+          "inferred_by": "static"
+        }
+      ],
+      "sync": {
+        "state": "synced",
+        "last_synced_revision": "84e7c69141c83e31034ec224afe88a9a"
+      },
+      "ownership": {
+        "primary_files": [
+          "firmware/configs/app_config.h"
+        ]
+      },
+      "editable_fields": [
+        "pin"
+      ],
+      "layer": "physical",
+      "ai_summary": "Reads GPIO 16 as an input signal.",
+      "confidence": 1.0,
+      "authority": "agent",
+      "semantic_tags": [],
+      "dependencies": []
+    },
+    {
+      "id": "buzzer_gpio",
+      "node_type": "gpio_input",
+      "label": "BUZZER GPIO (GPIO 17, APP_BUZZER_GPIO)",
+      "properties": {
+        "pin": 17
+      },
+      "source_refs": [
+        {
+          "file": "firmware/configs/app_config.h",
+          "line": 15,
+          "confidence": 1.0,
+          "inferred_by": "static"
+        },
+        {
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 387,
+          "confidence": 1.0,
+          "inferred_by": "static"
+        }
+      ],
+      "sync": {
+        "state": "synced",
+        "last_synced_revision": "84e7c69141c83e31034ec224afe88a9a"
+      },
+      "ownership": {
+        "primary_files": [
+          "firmware/configs/app_config.h"
+        ]
+      },
+      "editable_fields": [
+        "pin"
+      ],
+      "layer": "physical",
+      "ai_summary": "Reads GPIO 17 as an input signal.",
+      "confidence": 1.0,
+      "authority": "agent",
+      "semantic_tags": [],
+      "dependencies": []
+    },
+    {
+      "id": "dg_process",
+      "node_type": "rtos_task",
+      "label": "Task dg_process",
+      "properties": {
+        "task_name": "dg_process",
+        "priority": 5,
+        "stack_size": 4096,
+        "period_ms": 0.0
+      },
+      "source_refs": [
+        {
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        }
+      ],
+      "sync": {
+        "state": "synced",
+        "last_synced_revision": "84e7c69141c83e31034ec224afe88a9a"
+      },
+      "ownership": {
+        "primary_files": [
+          "firmware/platforms/esp32/drillguard_port.c"
+        ]
+      },
+      "editable_fields": [
+        "task_name",
+        "priority",
+        "stack_size",
+        "period_ms"
+      ],
+      "layer": "runtime",
+      "ai_summary": "Executes RTOS loop logic for dg_process.",
+      "confidence": 1.0,
+      "authority": "agent",
+      "semantic_tags": [],
+      "dependencies": []
+    },
+    {
+      "id": "dg_comms",
+      "node_type": "rtos_task",
+      "label": "Task dg_comms",
+      "properties": {
+        "task_name": "dg_comms",
+        "priority": 5,
+        "stack_size": 4096,
+        "period_ms": 0.0
+      },
+      "source_refs": [
+        {
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        }
+      ],
+      "sync": {
+        "state": "synced",
+        "last_synced_revision": "84e7c69141c83e31034ec224afe88a9a"
+      },
+      "ownership": {
+        "primary_files": [
+          "firmware/platforms/esp32/drillguard_port.c"
+        ]
+      },
+      "editable_fields": [
+        "task_name",
+        "priority",
+        "stack_size",
+        "period_ms"
+      ],
+      "layer": "runtime",
+      "ai_summary": "Executes RTOS loop logic for dg_comms.",
+      "confidence": 1.0,
+      "authority": "agent",
+      "semantic_tags": [],
+      "dependencies": []
+    },
+    {
+      "id": "dg_acquire",
+      "node_type": "rtos_task",
+      "label": "Task dg_acquire",
+      "properties": {
+        "task_name": "dg_acquire",
+        "priority": 5,
+        "stack_size": 4096,
+        "period_ms": 0.0
+      },
+      "source_refs": [
+        {
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        }
+      ],
+      "sync": {
+        "state": "synced",
+        "last_synced_revision": "84e7c69141c83e31034ec224afe88a9a"
+      },
+      "ownership": {
+        "primary_files": [
+          "firmware/platforms/esp32/drillguard_port.c"
+        ]
+      },
+      "editable_fields": [
+        "task_name",
+        "priority",
+        "stack_size",
+        "period_ms"
+      ],
+      "layer": "runtime",
+      "ai_summary": "Executes RTOS loop logic for dg_acquire.",
+      "confidence": 1.0,
+      "authority": "agent",
+      "semantic_tags": [],
+      "dependencies": []
+    },
+    {
+      "id": "_i2c",
+      "node_type": "i2c_device",
+      "label": "APP I2C Device",
+      "properties": {
+        "address": "0x68",
+        "clock_hz": 100000,
+        "sda_pin": 8,
+        "pin_bindings": {
+          "sda": 8,
+          "scl": 9
+        },
+        "scl_pin": 9
+      },
+      "source_refs": [
+        {
+          "file": "firmware/configs/app_config.h",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        }
+      ],
+      "sync": {
+        "state": "synced",
+        "last_synced_revision": "84e7c69141c83e31034ec224afe88a9a"
+      },
+      "ownership": {
+        "primary_files": [
+          "firmware/configs/app_config.h"
+        ]
+      },
+      "editable_fields": [
+        "sda_pin",
+        "scl_pin",
+        "address",
+        "clock_hz"
+      ],
+      "layer": "physical",
+      "ai_summary": "Represents an I2C peripheral with mapped bus pins.",
+      "confidence": 1.0,
+      "authority": "agent",
+      "semantic_tags": [],
+      "dependencies": []
+    },
+    {
+      "id": "adc_reader",
+      "node_type": "adc_reader",
+      "label": "ADC Reader",
+      "properties": {
+        "attenuation": "11db",
+        "sample_rate_hz": 100.0
+      },
+      "source_refs": [
+        {
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        }
+      ],
+      "sync": {
+        "state": "synced",
+        "last_synced_revision": "84e7c69141c83e31034ec224afe88a9a"
+      },
+      "ownership": {
+        "primary_files": [
+          "firmware/platforms/esp32/drillguard_port.c"
+        ]
+      },
+      "editable_fields": [
+        "pin",
+        "attenuation",
+        "sample_rate_hz"
+      ],
+      "layer": "physical",
+      "ai_summary": "Reads analog values from configured ADC input channels.",
+      "confidence": 1.0,
+      "authority": "agent",
+      "semantic_tags": [],
+      "dependencies": []
+    },
+    {
+      "id": "timer_node",
+      "node_type": "timer_node",
+      "label": "Timer",
+      "properties": {
+        "timer_name": "periodic_timer",
+        "period_ms": 1000.0,
+        "auto_reload": true
+      },
+      "source_refs": [
+        {
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        }
+      ],
+      "sync": {
+        "state": "synced",
+        "last_synced_revision": "84e7c69141c83e31034ec224afe88a9a"
+      },
+      "ownership": {
+        "primary_files": [
+          "firmware/platforms/esp32/drillguard_port.c"
+        ]
+      },
+      "editable_fields": [
+        "timer_name",
+        "period_ms",
+        "auto_reload"
+      ],
+      "layer": "runtime",
+      "ai_summary": "Schedules periodic callbacks for time-based workflow.",
+      "confidence": 1.0,
+      "authority": "agent",
+      "semantic_tags": [],
+      "dependencies": []
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_boot_dg_process_spawns",
+      "source_node_id": "boot",
+      "target_node_id": "dg_process",
+      "kind": "execution",
+      "confidence": 1.0,
+      "source_refs": [
+        {
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 448,
+          "symbol": "dg_process",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        }
+      ],
+      "semantic_label": "spawns",
+      "validated": false
+    },
+    {
+      "id": "e_boot_dg_comms_spawns",
+      "source_node_id": "boot",
+      "target_node_id": "dg_comms",
+      "kind": "execution",
+      "confidence": 1.0,
+      "source_refs": [
+        {
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 449,
+          "symbol": "dg_comms",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        }
+      ],
+      "semantic_label": "spawns",
+      "validated": false
+    },
+    {
+      "id": "e_boot_dg_acquire_spawns",
+      "source_node_id": "boot",
+      "target_node_id": "dg_acquire",
+      "kind": "execution",
+      "confidence": 1.0,
+      "source_refs": [
+        {
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 450,
+          "symbol": "dg_acquire",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        }
+      ],
+      "semantic_label": "spawns",
+      "validated": false
+    },
+    {
+      "id": "e_dg_acquire_cycle_gpio_reads",
+      "source_node_id": "dg_acquire",
+      "target_node_id": "cycle_gpio",
+      "kind": "execution",
+      "confidence": 1.0,
+      "source_refs": [
+        {
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 228,
+          "symbol": "dg_acquire_task",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        }
+      ],
+      "semantic_label": "reads",
+      "validated": false
+    },
+    {
+      "id": "e_boot__i2c_initializes",
+      "source_node_id": "boot",
+      "target_node_id": "_i2c",
+      "kind": "hardware",
+      "confidence": 1.0,
+      "source_refs": [
+        {
+          "file": "firmware/configs/app_config.h",
+          "symbol": "APP I2C Device",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        }
+      ],
+      "semantic_label": "initializes",
+      "validated": false
+    },
+    {
+      "id": "e_boot_adc_reader_initializes",
+      "source_node_id": "boot",
+      "target_node_id": "adc_reader",
+      "kind": "dependency",
+      "confidence": 1.0,
+      "source_refs": [
+        {
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "symbol": "ADC Reader",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        }
+      ],
+      "semantic_label": "initializes",
+      "validated": false
+    },
+    {
+      "id": "e_boot_timer_node_initializes",
+      "source_node_id": "boot",
+      "target_node_id": "timer_node",
+      "kind": "dependency",
+      "confidence": 1.0,
+      "source_refs": [
+        {
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "symbol": "Timer",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        }
+      ],
+      "semantic_label": "initializes",
+      "validated": false
+    },
+    {
+      "id": "boot_to_green_gpio",
+      "source_node_id": "boot",
+      "target_node_id": "green_gpio",
+      "source_port_id": "boot_boot_out_0",
+      "target_port_id": "green_gpio_exec_in_0",
+      "kind": "execution",
+      "confidence": 0.96,
+      "source_refs": [
+        {
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 387,
+          "confidence": 1.0,
+          "inferred_by": "static"
+        }
+      ],
+      "validated": false
+    },
+    {
+      "id": "boot_to_red_gpio",
+      "source_node_id": "boot",
+      "target_node_id": "red_gpio",
+      "source_port_id": "boot_boot_out_0",
+      "target_port_id": "red_gpio_exec_in_0",
+      "kind": "execution",
+      "confidence": 0.96,
+      "source_refs": [
+        {
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 387,
+          "confidence": 1.0,
+          "inferred_by": "static"
+        }
+      ],
+      "validated": false
+    },
+    {
+      "id": "boot_to_buzzer_gpio",
+      "source_node_id": "boot",
+      "target_node_id": "buzzer_gpio",
+      "source_port_id": "boot_boot_out_0",
+      "target_port_id": "buzzer_gpio_exec_in_0",
+      "kind": "execution",
+      "confidence": 0.96,
+      "source_refs": [
+        {
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 387,
+          "confidence": 1.0,
+          "inferred_by": "static"
+        }
+      ],
+      "validated": false
+    },
+    {
+      "id": "e_dg_acquire_reads_current_gpio",
+      "source_node_id": "dg_acquire",
+      "target_node_id": "current_gpio",
+      "kind": "hardware",
+      "confidence": 0.97,
+      "source_refs": [
+        {
+          "file": "firmware/configs/app_config.h",
+          "line": 10,
+          "symbol": "APP_CURRENT_GPIO",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        },
+        {
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "symbol": "dg_acquire_task",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        }
+      ],
+      "semantic_label": "reads",
+      "validated": false
+    },
+    {
+      "id": "e_dg_acquire_reads_rpm_gpio",
+      "source_node_id": "dg_acquire",
+      "target_node_id": "rpm_gpio",
+      "kind": "hardware",
+      "confidence": 0.94,
+      "source_refs": [
+        {
+          "file": "firmware/configs/app_config.h",
+          "line": 11,
+          "symbol": "APP_RPM_GPIO",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        },
+        {
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "symbol": "dg_rpm_interrupt",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        },
+        {
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "symbol": "dg_rpm_read",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        }
+      ],
+      "semantic_label": "reads",
+      "validated": false
+    }
+  ],
+  "layers": {
+    "physical": [
+      "current_gpio",
+      "rpm_gpio",
+      "cycle_gpio",
+      "green_gpio",
+      "red_gpio",
+      "buzzer_gpio",
+      "_i2c",
+      "adc_reader"
+    ],
+    "runtime": [
+      "dg_process",
+      "dg_comms",
+      "dg_acquire",
+      "timer_node"
+    ],
+    "network": [],
+    "system": [
+      "boot"
+    ]
+  },
+  "partitions": [],
+  "components": [
+    {
+      "id": "main",
+      "path": "main/CMakeLists.txt",
+      "requires": [
+        "esp_driver_gpio",
+        "esp_driver_i2c",
+        "esp_adc",
+        "esp_driver_usb_serial_jtag",
+        "esp_timer",
+        "esp_wifi",
+        "esp_event",
+        "nvs_flash",
+        "freertos",
+        "log"
+      ],
+      "source_files": []
+    }
+  ],
+  "modules": [
+    {
+      "id": "app",
+      "label": "app",
+      "path": "app",
+      "kind": "application",
+      "files": [
+        "firmware/app/app.c",
+        "firmware/app/app.h"
+      ]
+    },
+    {
+      "id": "bsp",
+      "label": "bsp",
+      "path": "bsp",
+      "kind": "board",
+      "files": [
+        "firmware/bsp/board.c",
+        "firmware/bsp/board.h"
+      ]
+    },
+    {
+      "id": "configs",
+      "label": "configs",
+      "path": "configs",
+      "kind": "configuration",
+      "files": [
+        "firmware/configs/app_config.h",
+        "firmware/configs/build_config.h",
+        "firmware/configs/feature_config.h",
+        "firmware/configs/platform_config.h"
+      ]
+    },
+    {
+      "id": "interfaces",
+      "label": "interfaces",
+      "path": "interfaces",
+      "kind": "module",
+      "files": [
+        "firmware/interfaces/drillguard_port.h"
+      ]
+    },
+    {
+      "id": "main",
+      "label": "main",
+      "path": "main",
+      "kind": "entrypoint",
+      "files": [
+        "main/entry.c"
+      ]
+    },
+    {
+      "id": "modules",
+      "label": "modules",
+      "path": "modules",
+      "kind": "module",
+      "files": [
+        "firmware/modules/drillguard.c",
+        "firmware/modules/drillguard.h"
+      ]
+    },
+    {
+      "id": "osal",
+      "label": "osal",
+      "path": "osal",
+      "kind": "abstraction",
+      "files": [
+        "firmware/osal/osal.h"
+      ]
+    },
+    {
+      "id": "platforms_esp32",
+      "label": "platforms/esp32",
+      "path": "platforms/esp32",
+      "kind": "platform",
+      "files": [
+        "firmware/platforms/esp32/drillguard_port.c",
+        "firmware/platforms/esp32/osal_freertos.c"
+      ]
+    },
+    {
+      "id": "utils_helpers",
+      "label": "utils/helpers",
+      "path": "utils/helpers",
+      "kind": "utility",
+      "files": [
+        "firmware/utils/helpers/helpers.c",
+        "firmware/utils/helpers/helpers.h"
+      ]
+    },
+    {
+      "id": "utils_logger",
+      "label": "utils/logger",
+      "path": "utils/logger",
+      "kind": "utility",
+      "files": [
+        "firmware/utils/logger/logger.c",
+        "firmware/utils/logger/logger.h"
+      ]
+    }
+  ],
+  "module_deps": [
+    {
+      "from": "app",
+      "to": "interfaces",
+      "via": "include",
+      "file": "firmware/app/app.c",
+      "line": 3,
+      "symbol": "drillguard_port.h"
+    },
+    {
+      "from": "bsp",
+      "to": "configs",
+      "via": "include",
+      "file": "firmware/bsp/board.h",
+      "line": 4,
+      "symbol": "app_config.h"
+    },
+    {
+      "from": "main",
+      "to": "app",
+      "via": "include",
+      "file": "main/entry.c",
+      "line": 2,
+      "symbol": "app.h"
+    },
+    {
+      "from": "modules",
+      "to": "configs",
+      "via": "include",
+      "file": "firmware/modules/drillguard.h",
+      "line": 6,
+      "symbol": "app_config.h"
+    },
+    {
+      "from": "platforms_esp32",
+      "to": "bsp",
+      "via": "include",
+      "file": "firmware/platforms/esp32/drillguard_port.c",
+      "line": 5,
+      "symbol": "board.h"
+    },
+    {
+      "from": "platforms_esp32",
+      "to": "interfaces",
+      "via": "include",
+      "file": "firmware/platforms/esp32/drillguard_port.c",
+      "line": 3,
+      "symbol": "drillguard_port.h"
+    },
+    {
+      "from": "platforms_esp32",
+      "to": "modules",
+      "via": "include",
+      "file": "firmware/platforms/esp32/drillguard_port.c",
+      "line": 4,
+      "symbol": "drillguard.h"
+    },
+    {
+      "from": "platforms_esp32",
+      "to": "osal",
+      "via": "include",
+      "file": "firmware/platforms/esp32/osal_freertos.c",
+      "line": 1,
+      "symbol": "osal.h"
+    }
+  ],
+  "task_flows": [
+    {
+      "task_node_id": "dg_process",
+      "task_label": "dg_process",
+      "entry_fn": "dg_process_task",
+      "nodes": [
+        {
+          "id": "f1",
+          "label": "Task dg_process_task",
+          "kind": "entry",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 273
+        },
+        {
+          "id": "f2",
+          "label": "dg_init(&context)",
+          "kind": "step",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 276
+        },
+        {
+          "id": "f3",
+          "label": "Loop forever",
+          "kind": "step",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 278
+        },
+        {
+          "id": "f4",
+          "label": "(xQueueReceive(sample_queue, &record, p…",
+          "kind": "decision",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 280
+        },
+        {
+          "id": "f5",
+          "label": "(prior_drops != sample_drops)",
+          "kind": "decision",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 281
+        },
+        {
+          "id": "f6",
+          "label": "dg_feed(&context)",
+          "kind": "step",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 282
+        },
+        {
+          "id": "f7",
+          "label": "(xQueueReceive(command_queue, &command,…",
+          "kind": "decision",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 285
+        },
+        {
+          "id": "f8",
+          "label": "dg_command(&context)",
+          "kind": "step",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 286
+        },
+        {
+          "id": "f9",
+          "label": "snprintf(ack.text)",
+          "kind": "output",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 288
+        },
+        {
+          "id": "f10",
+          "label": "(length < 0 || (size_t)length >= sizeof…",
+          "kind": "decision",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 289
+        },
+        {
+          "id": "f11",
+          "label": "(xQueueOverwrite(snapshot_queue, &snaps…",
+          "kind": "decision",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 293
+        },
+        {
+          "id": "f12",
+          "label": "ESP_LOGE(TAG)",
+          "kind": "error",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 293
+        },
+        {
+          "id": "f13",
+          "label": "(context.result.cycle_event && xQueueSe…",
+          "kind": "decision",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 294
+        }
+      ],
+      "edges": [
+        {
+          "from": "f1",
+          "to": "f2",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f2",
+          "to": "f3",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f3",
+          "to": "f4",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f4",
+          "to": "f5",
+          "label": "yes",
+          "loop_back": false
+        },
+        {
+          "from": "f5",
+          "to": "f6",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f5",
+          "to": "f6",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f6",
+          "to": "f7",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f7",
+          "to": "f8",
+          "label": "yes",
+          "loop_back": false
+        },
+        {
+          "from": "f8",
+          "to": "f9",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f9",
+          "to": "f10",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f10",
+          "to": "f11",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f10",
+          "to": "f11",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f7",
+          "to": "f11",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f11",
+          "to": "f12",
+          "label": "yes",
+          "loop_back": false
+        },
+        {
+          "from": "f12",
+          "to": "f13",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f11",
+          "to": "f13",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f13",
+          "to": "f3",
+          "label": "next cycle",
+          "loop_back": true
+        },
+        {
+          "from": "f13",
+          "to": "f3",
+          "label": "next cycle",
+          "loop_back": true
+        },
+        {
+          "from": "f4",
+          "to": "f3",
+          "label": "next cycle",
+          "loop_back": true
+        }
+      ]
+    },
+    {
+      "task_node_id": "dg_comms",
+      "task_label": "dg_comms",
+      "entry_fn": "dg_comms_task",
+      "nodes": [
+        {
+          "id": "f1",
+          "label": "Task dg_comms_task",
+          "kind": "entry",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 335
+        },
+        {
+          "id": "f2",
+          "label": "Loop forever",
+          "kind": "step",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 342
+        },
+        {
+          "id": "f3",
+          "label": "esp_timer_get_time()",
+          "kind": "step",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 343
+        },
+        {
+          "id": "f4",
+          "label": "usb_serial_jtag_read_bytes(input)",
+          "kind": "step",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 345
+        },
+        {
+          "id": "f5",
+          "label": "Loop while n < received",
+          "kind": "step",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 346
+        },
+        {
+          "id": "f6",
+          "label": "(byte == '\\r')",
+          "kind": "decision",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 348
+        },
+        {
+          "id": "f7",
+          "label": "(byte == '\\n')",
+          "kind": "decision",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 349
+        },
+        {
+          "id": "f8",
+          "label": "(!discard_line && command_length > 0U)",
+          "kind": "decision",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 351
+        },
+        {
+          "id": "f9",
+          "label": "(xQueueSend(command_queue, &command, 0U…",
+          "kind": "decision",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 352
+        },
+        {
+          "id": "f10",
+          "label": "ESP_LOGW(TAG)",
+          "kind": "error",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 352
+        },
+        {
+          "id": "f11",
+          "label": "(discard_line)",
+          "kind": "decision",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 353
+        },
+        {
+          "id": "f12",
+          "label": "ESP_LOGW(TAG)",
+          "kind": "error",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 353
+        },
+        {
+          "id": "f13",
+          "label": "((unsigned char)byte < 32U || (unsigned…",
+          "kind": "decision",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 355
+        },
+        {
+          "id": "f14",
+          "label": "(!discard_line)",
+          "kind": "decision",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 357
+        },
+        {
+          "id": "f15",
+          "label": "(pending == 0U)",
+          "kind": "decision",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 359
+        },
+        {
+          "id": "f16",
+          "label": "(xQueueReceive(ack_queue, &ack, 0U) == …",
+          "kind": "decision",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 362
+        },
+        {
+          "id": "f17",
+          "label": "snprintf(tx)",
+          "kind": "output",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 363
+        },
+        {
+          "id": "f18",
+          "label": "(xQueueReceive(event_queue, &snapshot, …",
+          "kind": "decision",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 365
+        },
+        {
+          "id": "f19",
+          "label": "dg_serialize(tx)",
+          "kind": "step",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 366
+        },
+        {
+          "id": "f20",
+          "label": "((uint32_t)(now_ms - last_telemetry) >=…",
+          "kind": "decision",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 367
+        },
+        {
+          "id": "f21",
+          "label": "dg_serialize(tx)",
+          "kind": "step",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 368
+        },
+        {
+          "id": "f22",
+          "label": "(pending > 0U)",
+          "kind": "decision",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 373
+        },
+        {
+          "id": "f23",
+          "label": "usb_serial_jtag_write_bytes(tx + sent)",
+          "kind": "step",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 374
+        },
+        {
+          "id": "f24",
+          "label": "(written > 0)",
+          "kind": "decision",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 375
+        },
+        {
+          "id": "f25",
+          "label": "(sent == pending)",
+          "kind": "decision",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 376
+        },
+        {
+          "id": "f26",
+          "label": "vTaskDelay(pdMS_TO_TICKS(DG_MONITOR_TICK_MS))",
+          "kind": "timer",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 378
+        }
+      ],
+      "edges": [
+        {
+          "from": "f1",
+          "to": "f2",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f2",
+          "to": "f3",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f3",
+          "to": "f4",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f4",
+          "to": "f5",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f5",
+          "to": "f6",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f6",
+          "to": "f7",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f6",
+          "to": "f7",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f7",
+          "to": "f8",
+          "label": "yes",
+          "loop_back": false
+        },
+        {
+          "from": "f8",
+          "to": "f9",
+          "label": "yes",
+          "loop_back": false
+        },
+        {
+          "from": "f9",
+          "to": "f10",
+          "label": "yes",
+          "loop_back": false
+        },
+        {
+          "from": "f8",
+          "to": "f11",
+          "label": "no",
+          "loop_back": false
+        },
+        {
+          "from": "f11",
+          "to": "f12",
+          "label": "yes",
+          "loop_back": false
+        },
+        {
+          "from": "f7",
+          "to": "f13",
+          "label": "no",
+          "loop_back": false
+        },
+        {
+          "from": "f13",
+          "to": "f14",
+          "label": "no",
+          "loop_back": false
+        },
+        {
+          "from": "f10",
+          "to": "f5",
+          "label": "next cycle",
+          "loop_back": true
+        },
+        {
+          "from": "f9",
+          "to": "f5",
+          "label": "next cycle",
+          "loop_back": true
+        },
+        {
+          "from": "f12",
+          "to": "f5",
+          "label": "next cycle",
+          "loop_back": true
+        },
+        {
+          "from": "f11",
+          "to": "f5",
+          "label": "next cycle",
+          "loop_back": true
+        },
+        {
+          "from": "f13",
+          "to": "f5",
+          "label": "next cycle",
+          "loop_back": true
+        },
+        {
+          "from": "f14",
+          "to": "f5",
+          "label": "next cycle",
+          "loop_back": true
+        },
+        {
+          "from": "f14",
+          "to": "f5",
+          "label": "next cycle",
+          "loop_back": true
+        },
+        {
+          "from": "f5",
+          "to": "f15",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f15",
+          "to": "f16",
+          "label": "yes",
+          "loop_back": false
+        },
+        {
+          "from": "f16",
+          "to": "f17",
+          "label": "yes",
+          "loop_back": false
+        },
+        {
+          "from": "f16",
+          "to": "f18",
+          "label": "no",
+          "loop_back": false
+        },
+        {
+          "from": "f18",
+          "to": "f19",
+          "label": "yes",
+          "loop_back": false
+        },
+        {
+          "from": "f18",
+          "to": "f20",
+          "label": "no",
+          "loop_back": false
+        },
+        {
+          "from": "f20",
+          "to": "f21",
+          "label": "yes",
+          "loop_back": false
+        },
+        {
+          "from": "f17",
+          "to": "f22",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f19",
+          "to": "f22",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f21",
+          "to": "f22",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f20",
+          "to": "f22",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f15",
+          "to": "f22",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f22",
+          "to": "f23",
+          "label": "yes",
+          "loop_back": false
+        },
+        {
+          "from": "f23",
+          "to": "f24",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f24",
+          "to": "f25",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f24",
+          "to": "f25",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f25",
+          "to": "f26",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f25",
+          "to": "f26",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f22",
+          "to": "f26",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f26",
+          "to": "f2",
+          "label": "next cycle",
+          "loop_back": true
+        }
+      ]
+    },
+    {
+      "task_node_id": "dg_acquire",
+      "task_label": "dg_acquire",
+      "entry_fn": "dg_acquire_task",
+      "nodes": [
+        {
+          "id": "f1",
+          "label": "Task dg_acquire_task",
+          "kind": "entry",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 208
+        },
+        {
+          "id": "f2",
+          "label": "Loop forever",
+          "kind": "step",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 215
+        },
+        {
+          "id": "f3",
+          "label": "ulTaskNotifyTake(pdTRUE)",
+          "kind": "step",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 216
+        },
+        {
+          "id": "f4",
+          "label": "esp_timer_get_time()",
+          "kind": "step",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 217
+        },
+        {
+          "id": "f5",
+          "label": "(!sample->timing_valid)",
+          "kind": "decision",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 225
+        },
+        {
+          "id": "f6",
+          "label": "dg_rpm_read(now_us)",
+          "kind": "step",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 227
+        },
+        {
+          "id": "f7",
+          "label": "gpio_get_level(BOARD_CYCLE_GPIO)",
+          "kind": "transaction",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 228
+        },
+        {
+          "id": "f8",
+          "label": "adc_oneshot_read(adc)",
+          "kind": "transaction",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 230
+        },
+        {
+          "id": "f9",
+          "label": "adc_cali_raw_to_voltage(calibration)",
+          "kind": "transaction",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 231
+        },
+        {
+          "id": "f10",
+          "label": "(mpu_ready)",
+          "kind": "decision",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 233
+        },
+        {
+          "id": "f11",
+          "label": "i2c_master_transmit_receive(mpu)",
+          "kind": "transaction",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 236
+        },
+        {
+          "id": "f12",
+          "label": "(sample->mpu_valid)",
+          "kind": "decision",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 237
+        },
+        {
+          "id": "f13",
+          "label": "Loop while axis < 3U",
+          "kind": "step",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 238
+        },
+        {
+          "id": "f14",
+          "label": "(xQueueSend(sample_queue, &record, 0U) …",
+          "kind": "decision",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 245
+        },
+        {
+          "id": "f15",
+          "label": "(xQueuePeek(snapshot_queue, &snapshot, …",
+          "kind": "decision",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 246
+        },
+        {
+          "id": "f16",
+          "label": "(sensor_fault || !sample->timing_valid …",
+          "kind": "decision",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 251
+        },
+        {
+          "id": "f17",
+          "label": "dg_alert(state)",
+          "kind": "step",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 254
+        },
+        {
+          "id": "f18",
+          "label": "((uint64_t)esp_timer_get_time() - now_u…",
+          "kind": "decision",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 256
+        },
+        {
+          "id": "f19",
+          "label": "(!mpu_ready || !oled_ready)",
+          "kind": "decision",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 257
+        },
+        {
+          "id": "f20",
+          "label": "dg_recover(sample->time_ms)",
+          "kind": "step",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 257
+        },
+        {
+          "id": "f21",
+          "label": "(++display_divider >= 4U)",
+          "kind": "decision",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 258
+        },
+        {
+          "id": "f22",
+          "label": "dg_display(&snapshot)",
+          "kind": "step",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 258
+        },
+        {
+          "id": "f23",
+          "label": "(!mpu_ready && scan_address <= DG_SCAN_…",
+          "kind": "decision",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 261
+        },
+        {
+          "id": "f24",
+          "label": "i2c_master_probe(bus)",
+          "kind": "transaction",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 263
+        },
+        {
+          "id": "f25",
+          "label": "(error == ESP_OK)",
+          "kind": "decision",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 264
+        },
+        {
+          "id": "f26",
+          "label": "ESP_LOGI(TAG)",
+          "kind": "output",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 264
+        },
+        {
+          "id": "f27",
+          "label": "(scan_address > DG_SCAN_LAST)",
+          "kind": "decision",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 266
+        },
+        {
+          "id": "f28",
+          "label": "ESP_LOGI(TAG)",
+          "kind": "output",
+          "file": "firmware/platforms/esp32/drillguard_port.c",
+          "line": 266
+        }
+      ],
+      "edges": [
+        {
+          "from": "f1",
+          "to": "f2",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f2",
+          "to": "f3",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f3",
+          "to": "f4",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f4",
+          "to": "f5",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f5",
+          "to": "f6",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f5",
+          "to": "f6",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f6",
+          "to": "f7",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f7",
+          "to": "f8",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f8",
+          "to": "f9",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f9",
+          "to": "f10",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f10",
+          "to": "f11",
+          "label": "yes",
+          "loop_back": false
+        },
+        {
+          "from": "f11",
+          "to": "f12",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f12",
+          "to": "f13",
+          "label": "yes",
+          "loop_back": false
+        },
+        {
+          "from": "f13",
+          "to": "f14",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f12",
+          "to": "f14",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f10",
+          "to": "f14",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f14",
+          "to": "f15",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f14",
+          "to": "f15",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f15",
+          "to": "f16",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f15",
+          "to": "f16",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f16",
+          "to": "f17",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f16",
+          "to": "f17",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f17",
+          "to": "f18",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f18",
+          "to": "f19",
+          "label": "yes",
+          "loop_back": false
+        },
+        {
+          "from": "f19",
+          "to": "f20",
+          "label": "yes",
+          "loop_back": false
+        },
+        {
+          "from": "f19",
+          "to": "f21",
+          "label": "no",
+          "loop_back": false
+        },
+        {
+          "from": "f21",
+          "to": "f22",
+          "label": "yes",
+          "loop_back": false
+        },
+        {
+          "from": "f20",
+          "to": "f23",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f22",
+          "to": "f23",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f21",
+          "to": "f23",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f18",
+          "to": "f23",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f23",
+          "to": "f24",
+          "label": "yes",
+          "loop_back": false
+        },
+        {
+          "from": "f24",
+          "to": "f25",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f25",
+          "to": "f26",
+          "label": "yes",
+          "loop_back": false
+        },
+        {
+          "from": "f26",
+          "to": "f27",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f25",
+          "to": "f27",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f27",
+          "to": "f28",
+          "label": "yes",
+          "loop_back": false
+        },
+        {
+          "from": "f28",
+          "to": "f2",
+          "label": "next cycle",
+          "loop_back": true
+        },
+        {
+          "from": "f27",
+          "to": "f2",
+          "label": "next cycle",
+          "loop_back": true
+        },
+        {
+          "from": "f23",
+          "to": "f2",
+          "label": "next cycle",
+          "loop_back": true
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "headline": "13 nodes, 12 connections — valid",
+    "node_count": 13,
+    "edge_count": 12,
+    "warnings": []
+  },
+  "diagrams": {
+    "hld": {
+      "title": "High-Level Design",
+      "mermaid": "flowchart TD\n  subgraph Startup[\"Startup\"]\n    entry[\"ESP-IDF entry<br/>main/entry.c: app_main\"]\n    app[\"Application start<br/>firmware/app/app.c: app_start\"]\n    port[\"ESP32-S3 runtime setup<br/>firmware/platforms/esp32/drillguard_port.c: drillguard_p…\"]\n    entry -->|app_start| app\n    app -->|drillguard_port_start| port\n  end\n\n  subgraph Runtime[\"DrillGuard runtime\"]\n    acquire[\"Sensor acquisition task<br/>dg_acquire_task\"]\n    process[\"Sample processing task<br/>dg_process_task\"]\n    comms[\"USB communications task<br/>dg_comms_task\"]\n    analysis[\"Vibration and machine-state analysis<br/>firmware/modules/drillguard.c: dg_feed\"]\n    port -->|xTaskCreate| acquire\n    port -->|xTaskCreate| process\n    port -->|xTaskCreate| comms\n    acquire -->|sample_queue| process\n    process -->|dg_feed| analysis\n    process -->|snapshot_queue| acquire\n    process -->|snapshot_queue| comms\n  end\n\n  subgraph Sensors[\"Acquisition inputs\"]\n    i2c[\"I2C bus<br/>SDA GPIO 8, SCL GPIO 9\"]\n    mpu[\"Accelerometer<br/>MPU address 0x68\"]\n    adc[\"Current sensor ADC input<br/>ADC channel 0, GPIO 1\"]\n    cycle[\"Cycle sensor input<br/>GPIO 6\"]\n    rpm[\"RPM pulse input<br/>GPIO 7\"]\n    rpm_isr[\"RPM edge capture<br/>dg_rpm_interrupt\"]\n    i2c -->|i2c_master_transmit_receive| mpu\n    mpu -->|acceleration samples| acquire\n    adc -->|adc_oneshot_read| acquire\n    cycle -->|gpio_get_level| acquire\n    rpm -->|falling-edge interrupt| rpm_isr\n    rpm_isr -->|captured pulse period| acquire\n  end\n\n  subgraph LocalOutputs[\"Local indication\"]\n    green[\"Green status LED<br/>GPIO 15\"]\n    red[\"Red alarm LED<br/>GPIO 16\"]\n    buzzer[\"Buzzer driver<br/>GPIO 17\"]\n    acquire -->|gpio_set_level| green\n    acquire -->|gpio_set_level| red\n    acquire -->|gpio_set_level| buzzer\n  end\n\n  subgraph Display[\"Display\"]\n    oled[\"OLED display<br/>I2C address 0x3C or 0x3D\"]\n    acquire -->|i2c_master_transmit| i2c\n    i2c -->|I2C transactions| oled\n  end\n\n  subgraph HostLink[\"Host link\"]\n    usb[\"USB Serial/JTAG<br/>ESP-IDF USB Serial/JTAG\"]\n    comms -->|USB command and telemetry I/O| usb\n  end",
+      "authored_by_model": true,
+      "node_notes": {
+        "rpm_isr": "The interrupt handler rejects close glitches and records accepted pulse periods under a critical section. firmware/platforms/esp32/drillguard_port.c implements this in dg_rpm_interrupt.",
+        "adc": "ADC channel 0 is read and calibrated as the current-sensor input. The channel read is in dg_acquire_task, and app_config.h assigns the current input to GPIO 1.",
+        "process": "The processing task consumes acquisition records and publishes result snapshots for the other tasks. The task and queue relationships are present in drillguard_port.c.",
+        "oled": "The OLED receives state and measurement graphics through I2C transactions. drillguard_port.c probes addresses 0x3C and 0x3D and sends initialization and display chunks.",
+        "analysis": "The portable analysis updates calibration, vibration and current features, cycle counts, and machine state. firmware/modules/drillguard.c implements this in dg_feed.",
+        "cycle": "The cycle input is sampled as a GPIO level by the acquisition task. Its GPIO 6 assignment and active level are defined in app_config.h and board.h.",
+        "port": "The ESP32 runtime owns hardware setup, queues, and task startup. firmware/platforms/esp32/drillguard_port.c provides drillguard_port_start.",
+        "green": "The green status LED is driven by the acquisition task according to the selected machine state. GPIO 15 and the active-high alert level are defined in app_config.h and board.h.",
+        "rpm": "RPM pulses arrive on GPIO 7 and are used to calculate spindle speed. The pin assignment is in app_config.h, and drillguard_port.c installs and services the pulse capture.",
+        "app": "The application layer delegates startup to the platform port without owning hardware. firmware/app/app.c implements this through app_start.",
+        "red": "The red alarm LED is driven by the acquisition task for warning or abnormal states. GPIO 16 and its active-high level are defined in app_config.h and board.h.",
+        "entry": "The ESP-IDF entry shim calls the application startup function. This is the evidenced boot path in main/entry.c.",
+        "i2c": "This bus connects the MPU and OLED to the ESP32 runtime. firmware/configs/app_config.h sets SDA to GPIO 8 and SCL to GPIO 9.",
+        "acquire": "The acquisition task reads sensors, drives local alert outputs, and performs bounded recovery and display work. Its role and I2C and ADC ownership are documented in drillguard_port.c.",
+        "buzzer": "The buzzer output is driven by the acquisition task, with abnormal-state pulsing governed by APP_BUZZER_HALF_PERIOD_MS. GPIO 17 is defined in app_config.h.",
+        "usb": "USB Serial/JTAG is a step in this firmware's runtime flow. The cite ESP-IDF USB Serial/JTAG is the source evidence for it.",
+        "comms": "The communications task owns USB interaction rather than network connectivity. drillguard_port.c identifies USB Serial/JTAG as its I/O path.",
+        "mpu": "The MPU supplies acceleration samples used by DrillGuard analysis. firmware/configs/app_config.h specifies address 0x68, and drillguard_port.c reads its acceleration registers."
+      },
+      "fallback_mermaid": "flowchart TD\n    subgraph hld_lane_utility[\"Utilities\"]\n        utils_helpers[\"utils/helpers<br/>utility · 2 files\"]\n        utils_logger[\"utils/logger<br/>utility · 2 files\"]\n    end\n    subgraph hld_lane_hardware[\"Hardware\"]\n        hw__i2c[\"APP I2C Device<br/>scl=9 sda=8\"]\n        hw_adc_reader[\"ADC Reader<br/>adc_reader\"]\n        hw_buzzer_gpio[\"BUZZER GPIO #40;GPIO 17, APP_BUZZER_GPIO#41;<br/>pin=17\"]\n        hw_current_gpio[\"CURRENT GPIO #40;GPIO 1, APP_CURRENT_GPIO#41;<br/>pin=1\"]\n        hw_cycle_gpio[\"CYCLE GPIO #40;GPIO 6, APP_CYCLE_GPIO#41;<br/>pin=6\"]\n        hw_green_gpio[\"GREEN GPIO #40;GPIO 15, APP_GREEN_GPIO#41;<br/>pin=15\"]\n        hw_red_gpio[\"RED GPIO #40;GPIO 16, APP_RED_GPIO#41;<br/>pin=16\"]\n        hw_rpm_gpio[\"RPM GPIO #40;GPIO 7, APP_RPM_GPIO#41;<br/>pin=7\"]\n    end\n    main([\"main<br/>entrypoint · 1 file\"])\n    app[\"app<br/>application · 2 files\"]\n    platforms_esp32[[\"platforms/esp32<br/>platform · 2 files\"]]\n    bsp[\"bsp<br/>board · 2 files\"]\n    osal[\"osal<br/>abstraction · 1 file\"]\n    configs[(\"configs<br/>configuration · 4 files\")]\n    interfaces[\"interfaces<br/>module · 1 file\"]\n    modules[\"modules<br/>module · 2 files\"]\n    app -->|drillguard_port.h| interfaces\n    bsp -->|app_config.h| configs\n    main -->|app.h| app\n    modules -->|app_config.h| configs\n    platforms_esp32 -->|board.h| bsp\n    platforms_esp32 -->|drillguard_port.h| interfaces\n    platforms_esp32 -->|drillguard.h| modules\n    platforms_esp32 -->|osal.h| osal\n    app -->|scl #40;9#41;| hw__i2c\n    app -->|drives| hw_adc_reader\n    app -->|pin #40;17#41;| hw_buzzer_gpio\n    app -->|pin #40;1#41;| hw_current_gpio\n    app -->|pin #40;6#41;| hw_cycle_gpio\n    app -->|pin #40;15#41;| hw_green_gpio\n    app -->|pin #40;16#41;| hw_red_gpio\n    app -->|pin #40;7#41;| hw_rpm_gpio\n    classDef hldEntrypoint fill:#1f6feb,stroke:#4c8dff,color:#ffffff,stroke-width:2px\n    classDef hldApplication fill:#123324,stroke:#2ecf82,color:#c9f5e0,stroke-width:2px\n    classDef hldDriver fill:#12283a,stroke:#4aa3df,color:#cfe8f7,stroke-width:2px\n    classDef hldPlatform fill:#2b1f3a,stroke:#a97fe0,color:#e3d5f7,stroke-width:2px\n    classDef hldBoard fill:#3a1e12,stroke:#e2703a,color:#ffd9c7,stroke-width:2px\n    classDef hldUtility fill:#22262b,stroke:#8b949e,color:#d6dde5,stroke-width:2px\n    classDef hldConfiguration fill:#3a2f12,stroke:#d9a441,color:#f2e3c0,stroke-width:2px\n    classDef hldHardware fill:#3a1e12,stroke:#e2703a,color:#ffd9c7,stroke-width:2px\n    classDef hldNetwork fill:#12283a,stroke:#4aa3df,color:#cfe8f7,stroke-width:2px\n    classDef hldSink fill:#123324,stroke:#2ecf82,color:#c9f5e0,stroke-width:2px\n    class main hldEntrypoint\n    class app hldApplication\n    class platforms_esp32 hldPlatform\n    class bsp hldBoard\n    class osal hldPlatform\n    class utils_helpers hldUtility\n    class utils_logger hldUtility\n    class configs hldConfiguration\n    class hw__i2c hldHardware\n    class hw_adc_reader hldHardware\n    class hw_buzzer_gpio hldHardware\n    class hw_current_gpio hldHardware\n    class hw_cycle_gpio hldHardware\n    class hw_green_gpio hldHardware\n    class hw_red_gpio hldHardware\n    class hw_rpm_gpio hldHardware"
+    },
+    "lld": {
+      "title": "Low-Level Design (Firmware Workflow)",
+      "mermaid": "flowchart TD\n  subgraph AcquireTask[\"dg_acquire task\"]\n    a_wait[\"Wait for sample-timer notification<br/>firmware/platforms/esp32/drillguard_port.c: …\"]\n    a_read[\"Read RPM, cycle input, ADC, and MPU sample<br/>firmware/platforms/esp32/drillguard_…\"]\n    a_queue[\"Queue sample for processing<br/>firmware/platforms/esp32/drillguard_port.c: dg_acqu…\"]\n    a_snapshot[\"Read latest result and check safety conditions<br/>firmware/platforms/esp32/drillgu…\"]\n    a_valid{\"Is the sample and latest result safe? — firmware/platforms/esp32/drillguard_por…\"}\n    a_alert[\"Drive LEDs and buzzer from selected state<br/>firmware/platforms/esp32/drillguard_p…\"]\n    a_recover[\"Advance sensor or OLED recovery, or display update<br/>firmware/platforms/esp32/dri…\"]\n    a_wait --> a_read\n    a_read --> a_queue\n    a_queue --> a_snapshot\n    a_snapshot --> a_valid\n    a_valid -->|yes| a_alert\n    a_valid -->|no, use abnormal alarm state| a_alert\n    a_alert --> a_recover\n    a_recover -->|next 5 ms timer notification| a_wait\n  end\n\n  subgraph ProcessTask[\"dg_process task\"]\n    p_receive[\"Receive queued acquisition record<br/>firmware/platforms/esp32/drillguard_port.c: d…\"]\n    p_feed[\"Update calibration, features, cycles, and state<br/>firmware/modules/drillguard.c: …\"]\n    p_ready{\"Is a result or event ready to publish? — firmware/platforms/esp32/drillguard_po…\"}\n    p_snapshot[\"Publish result snapshot<br/>firmware/platforms/esp32/drillguard_port.c: dg_process_…\"]\n    p_receive --> p_feed\n    p_feed --> p_ready\n    p_ready -->|yes| p_snapshot\n    p_ready -->|no| p_receive\n    p_snapshot --> p_receive\n  end\n\n  subgraph CommsTask[\"dg_comms task\"]\n    c_wait[\"Service USB communications<br/>firmware/platforms/esp32/drillguard_port.c: dg_comms…\"]\n    c_command{\"Was a USB command received? — firmware/platforms/esp32/drillguard_port.c: dg_co…\"}\n    c_apply[\"Apply command to processing context<br/>firmware/platforms/esp32/drillguard_port.c:…\"]\n    c_reply[\"Send command acknowledgment or telemetry over USB<br/>firmware/platforms/esp32/dril…\"]\n    c_wait --> c_command\n    c_command -->|yes| c_apply\n    c_apply --> c_reply\n    c_command -->|no| c_reply\n    c_reply --> c_wait\n  end",
+      "authored_by_model": true,
+      "node_notes": {
+        "c_apply": "Received commands are applied through the portable command handler rather than changing hardware directly. firmware/modules/drillguard.c implements command policy in dg_command.",
+        "c_wait": "The communications task services the USB Serial/JTAG connection. Its task entry and USB ownership are in dg_comms_task in drillguard_port.c.",
+        "a_wait": "The acquisition task blocks until the timer notifies it to sample. drillguard_port.c defines the notification wait in dg_acquire_task, and app_config.h sets the sample interval to 5000 microseconds.",
+        "a_valid": "This decision selects the result state or abnormal state based on the acquisition safety checks. The conditional and stale-result handling are in dg_acquire_task.",
+        "c_command": "This branch distinguishes received USB commands from iterations without a command. Command buffering and the communications task are implemented in drillguard_port.c.",
+        "p_receive": "The processing task receives acquisition records for portable analysis. The task loop and sample queue are owned by dg_process_task in drillguard_port.c.",
+        "c_reply": "The communications path sends acknowledgments and telemetry over USB Serial/JTAG. The USB handling and task ownership are in dg_comms_task in drillguard_port.c.",
+        "p_snapshot": "A processed result is made available to acquisition and communications through the snapshot queue. The queue publication is handled by dg_process_task in drillguard_port.c.",
+        "a_queue": "The acquisition task places each record on the sample queue without waiting and accounts for queue drops. This handoff is implemented in dg_acquire_task.",
+        "a_read": "This step samples RPM, the cycle input, ADC current, and MPU acceleration. The sensor reads and validity flags are implemented in dg_acquire_task in drillguard_port.c.",
+        "a_snapshot": "The task obtains the latest processed snapshot and checks sensor validity, timing, calibration readiness, result freshness, and critical current. These checks appear in dg_acquire_task.",
+        "p_ready": "The processing path distinguishes results or events that should be published from samples that only update internal state. The processing task and its queue policy are in dg_process_task in drillguard_port.c.",
+        "a_alert": "The selected state is converted into green, red, and buzzer GPIO levels. firmware/platforms/esp32/drillguard_port.c implements that output policy in dg_alert.",
+        "p_feed": "The analysis consumes a sample and updates calibration, signal features, cycle tracking, and state. firmware/modules/drillguard.c implements these decisions in dg_feed.",
+        "a_recover": "The task advances bounded I2C recovery when devices are unavailable and updates the OLED when ready. The recovery and display routines are dg_recover and dg_display in drillguard_port.c."
+      },
+      "fallback_mermaid": "flowchart TD\n    subgraph lld_lane_0[\"dg_process · dg_process_task\"]\n        lld_t0_f1([\"Task dg_process_task<br/>drillguard_port.c:273\"])\n        lld_t0_f2[\"dg_init#40;&context#41;<br/>drillguard_port.c:276\"]\n        lld_t0_f3[\"Loop forever<br/>drillguard_port.c:278\"]\n        lld_t0_f4{\"#40;xQueueReceive#40;sample_queue, &record, p… — drillguard_port.c:280\"}\n        lld_t0_f5{\"#40;prior_drops != sample_drops#41; — drillguard_port.c:281\"}\n        lld_t0_f6[\"dg_feed#40;&context#41;<br/>drillguard_port.c:282\"]\n        lld_t0_f7{\"#40;xQueueReceive#40;command_queue, &command,… — drillguard_port.c:285\"}\n        lld_t0_f8[\"dg_command#40;&context#41;<br/>drillguard_port.c:286\"]\n        lld_t0_f9[\"snprintf#40;ack.text#41;<br/>drillguard_port.c:288\"]\n        lld_t0_f10{\"#40;length #lt; 0 #124;#124; #40;size_t#41;length #gt;= sizeof… — drillguard_port.c:289\"}\n        lld_t0_f11{\"#40;xQueueOverwrite#40;snapshot_queue, &snaps… — drillguard_port.c:293\"}\n        lld_t0_f12[\"ESP_LOGE#40;TAG#41;<br/>drillguard_port.c:293\"]\n        lld_t0_f13{\"#40;context.result.cycle_event && xQueueSe… — drillguard_port.c:294\"}\n    end\n    subgraph lld_lane_1[\"dg_comms · dg_comms_task\"]\n        lld_t1_f1([\"Task dg_comms_task<br/>drillguard_port.c:335\"])\n        lld_t1_f2[\"Loop forever<br/>drillguard_port.c:342\"]\n        lld_t1_f3[\"esp_timer_get_time#40;#41;<br/>drillguard_port.c:343\"]\n        lld_t1_f4[\"usb_serial_jtag_read_bytes#40;input#41;<br/>drillguard_port.c:345\"]\n        lld_t1_f5[\"Loop while n #lt; received<br/>drillguard_port.c:346\"]\n        lld_t1_f6{\"#40;byte == '#92;r'#41; — drillguard_port.c:348\"}\n        lld_t1_f7{\"#40;byte == '#92;n'#41; — drillguard_port.c:349\"}\n        lld_t1_f8{\"#40;!discard_line && command_length #gt; 0U#41; — drillguard_port.c:351\"}\n        lld_t1_f9{\"#40;xQueueSend#40;command_queue, &command, 0U… — drillguard_port.c:352\"}\n        lld_t1_f10[\"ESP_LOGW#40;TAG#41;<br/>drillguard_port.c:352\"]\n        lld_t1_f11{\"#40;discard_line#41; — drillguard_port.c:353\"}\n        lld_t1_f12[\"ESP_LOGW#40;TAG#41;<br/>drillguard_port.c:353\"]\n        lld_t1_f13{\"#40;#40;unsigned char#41;byte #lt; 32U #124;#124; #40;unsigned… — drillguard_port.c:355\"}\n        lld_t1_f14{\"#40;!discard_line#41; — drillguard_port.c:357\"}\n        lld_t1_f15{\"#40;pending == 0U#41; — drillguard_port.c:359\"}\n        lld_t1_f16{\"#40;xQueueReceive#40;ack_queue, &ack, 0U#41; == … — drillguard_port.c:362\"}\n        lld_t1_f17[\"snprintf#40;tx#41;<br/>drillguard_port.c:363\"]\n        lld_t1_f18{\"#40;xQueueReceive#40;event_queue, &snapshot, … — drillguard_port.c:365\"}\n        lld_t1_f19[\"dg_serialize#40;tx#41;<br/>drillguard_port.c:366\"]\n        lld_t1_f20{\"#40;#40;uint32_t#41;#40;now_ms - last_telemetry#41; #gt;=… — drillguard_port.c:367\"}\n        lld_t1_f21[\"dg_serialize#40;tx#41;<br/>drillguard_port.c:368\"]\n        lld_t1_f22{\"#40;pending #gt; 0U#41; — drillguard_port.c:373\"}\n        lld_t1_f23[\"usb_serial_jtag_write_bytes#40;tx + sent#41;<br/>drillguard_port.c:374\"]\n        lld_t1_f24{\"#40;written #gt; 0#41; — drillguard_port.c:375\"}\n        lld_t1_f25{\"#40;sent == pending#41; — drillguard_port.c:376\"}\n        lld_t1_f26(\"vTaskDelay#40;pdMS_TO_TICKS#40;DG_MONITOR_TICK_MS#41;#41;<br/>drillguard_port.c:378\")\n    end\n    subgraph lld_lane_2[\"dg_acquire · dg_acquire_task\"]\n        lld_t2_f1([\"Task dg_acquire_task<br/>drillguard_port.c:208\"])\n        lld_t2_f2[\"Loop forever<br/>drillguard_port.c:215\"]\n        lld_t2_f3[\"ulTaskNotifyTake#40;pdTRUE#41;<br/>drillguard_port.c:216\"]\n        lld_t2_f4[\"esp_timer_get_time#40;#41;<br/>drillguard_port.c:217\"]\n        lld_t2_f5{\"#40;!sample-#gt;timing_valid#41; — drillguard_port.c:225\"}\n        lld_t2_f6[\"dg_rpm_read#40;now_us#41;<br/>drillguard_port.c:227\"]\n        lld_t2_f7[[\"gpio_get_level#40;BOARD_CYCLE_GPIO#41;<br/>drillguard_port.c:228\"]]\n        lld_t2_f8[[\"adc_oneshot_read#40;adc#41;<br/>drillguard_port.c:230\"]]\n        lld_t2_f9[[\"adc_cali_raw_to_voltage#40;calibration#41;<br/>drillguard_port.c:231\"]]\n        lld_t2_f10{\"#40;mpu_ready#41; — drillguard_port.c:233\"}\n        lld_t2_f11[[\"i2c_master_transmit_receive#40;mpu#41;<br/>drillguard_port.c:236\"]]\n        lld_t2_f12{\"#40;sample-#gt;mpu_valid#41; — drillguard_port.c:237\"}\n        lld_t2_f13[\"Loop while axis #lt; 3U<br/>drillguard_port.c:238\"]\n        lld_t2_f14{\"#40;xQueueSend#40;sample_queue, &record, 0U#41; … — drillguard_port.c:245\"}\n        lld_t2_f15{\"#40;xQueuePeek#40;snapshot_queue, &snapshot, … — drillguard_port.c:246\"}\n        lld_t2_f16{\"#40;sensor_fault #124;#124; !sample-#gt;timing_valid … — drillguard_port.c:251\"}\n        lld_t2_f17[\"dg_alert#40;state#41;<br/>drillguard_port.c:254\"]\n        lld_t2_f18{\"#40;#40;uint64_t#41;esp_timer_get_time#40;#41; - now_u… — drillguard_port.c:256\"}\n        lld_t2_f19{\"#40;!mpu_ready #124;#124; !oled_ready#41; — drillguard_port.c:257\"}\n        lld_t2_f20[\"dg_recover#40;sample-#gt;time_ms#41;<br/>drillguard_port.c:257\"]\n        lld_t2_f21{\"#40;++display_divider #gt;= 4U#41; — drillguard_port.c:258\"}\n        lld_t2_f22[\"dg_display#40;&snapshot#41;<br/>drillguard_port.c:258\"]\n        lld_t2_f23{\"#40;!mpu_ready && scan_address #lt;= DG_SCAN_… — drillguard_port.c:261\"}\n        lld_t2_f24[[\"i2c_master_probe#40;bus#41;<br/>drillguard_port.c:263\"]]\n        lld_t2_f25{\"#40;error == ESP_OK#41; — drillguard_port.c:264\"}\n        lld_t2_f26[\"ESP_LOGI#40;TAG#41;<br/>drillguard_port.c:264\"]\n        lld_t2_f27{\"#40;scan_address #gt; DG_SCAN_LAST#41; — drillguard_port.c:266\"}\n        lld_t2_f28[\"ESP_LOGI#40;TAG#41;<br/>drillguard_port.c:266\"]\n    end\n    lld_t0_f1 --> lld_t0_f2\n    lld_t0_f2 --> lld_t0_f3\n    lld_t0_f3 --> lld_t0_f4\n    lld_t0_f4 ==>|yes| lld_t0_f5\n    lld_t0_f5 --> lld_t0_f6\n    lld_t0_f5 --> lld_t0_f6\n    lld_t0_f6 --> lld_t0_f7\n    lld_t0_f7 ==>|yes| lld_t0_f8\n    lld_t0_f8 --> lld_t0_f9\n    lld_t0_f9 --> lld_t0_f10\n    lld_t0_f10 --> lld_t0_f11\n    lld_t0_f10 --> lld_t0_f11\n    lld_t0_f7 --> lld_t0_f11\n    lld_t0_f11 ==>|yes| lld_t0_f12\n    lld_t0_f12 --> lld_t0_f13\n    lld_t0_f11 --> lld_t0_f13\n    lld_t0_f13 -.->|next cycle| lld_t0_f3\n    lld_t0_f13 -.->|next cycle| lld_t0_f3\n    lld_t0_f4 -.->|next cycle| lld_t0_f3\n    lld_t1_f1 --> lld_t1_f2\n    lld_t1_f2 --> lld_t1_f3\n    lld_t1_f3 --> lld_t1_f4\n    lld_t1_f4 --> lld_t1_f5\n    lld_t1_f5 --> lld_t1_f6\n    lld_t1_f6 --> lld_t1_f7\n    lld_t1_f6 --> lld_t1_f7\n    lld_t1_f7 ==>|yes| lld_t1_f8\n    lld_t1_f8 ==>|yes| lld_t1_f9\n    lld_t1_f9 ==>|yes| lld_t1_f10\n    lld_t1_f8 ==>|no| lld_t1_f11\n    lld_t1_f11 ==>|yes| lld_t1_f12\n    lld_t1_f7 ==>|no| lld_t1_f13\n    lld_t1_f13 ==>|no| lld_t1_f14\n    lld_t1_f10 -.->|next cycle| lld_t1_f5\n    lld_t1_f9 -.->|next cycle| lld_t1_f5\n    lld_t1_f12 -.->|next cycle| lld_t1_f5\n    lld_t1_f11 -.->|next cycle| lld_t1_f5\n    lld_t1_f13 -.->|next cycle| lld_t1_f5\n    lld_t1_f14 -.->|next cycle| lld_t1_f5\n    lld_t1_f14 -.->|next cycle| lld_t1_f5\n    lld_t1_f5 --> lld_t1_f15\n    lld_t1_f15 ==>|yes| lld_t1_f16\n    lld_t1_f16 ==>|yes| lld_t1_f17\n    lld_t1_f16 ==>|no| lld_t1_f18\n    lld_t1_f18 ==>|yes| lld_t1_f19\n    lld_t1_f18 ==>|no| lld_t1_f20\n    lld_t1_f20 ==>|yes| lld_t1_f21\n    lld_t1_f17 --> lld_t1_f22\n    lld_t1_f19 --> lld_t1_f22\n    lld_t1_f21 --> lld_t1_f22\n    lld_t1_f20 --> lld_t1_f22\n    lld_t1_f15 --> lld_t1_f22\n    lld_t1_f22 ==>|yes| lld_t1_f23\n    lld_t1_f23 --> lld_t1_f24\n    lld_t1_f24 --> lld_t1_f25\n    lld_t1_f24 --> lld_t1_f25\n    lld_t1_f25 --> lld_t1_f26\n    lld_t1_f25 --> lld_t1_f26\n    lld_t1_f22 --> lld_t1_f26\n    lld_t1_f26 -.->|next cycle| lld_t1_f2\n    lld_t2_f1 --> lld_t2_f2\n    lld_t2_f2 --> lld_t2_f3\n    lld_t2_f3 --> lld_t2_f4\n    lld_t2_f4 --> lld_t2_f5\n    lld_t2_f5 --> lld_t2_f6\n    lld_t2_f5 --> lld_t2_f6\n    lld_t2_f6 --> lld_t2_f7\n    lld_t2_f7 --> lld_t2_f8\n    lld_t2_f8 --> lld_t2_f9\n    lld_t2_f9 --> lld_t2_f10\n    lld_t2_f10 ==>|yes| lld_t2_f11\n    lld_t2_f11 --> lld_t2_f12\n    lld_t2_f12 ==>|yes| lld_t2_f13\n    lld_t2_f13 --> lld_t2_f14\n    lld_t2_f12 --> lld_t2_f14\n    lld_t2_f10 --> lld_t2_f14\n    lld_t2_f14 --> lld_t2_f15\n    lld_t2_f14 --> lld_t2_f15\n    lld_t2_f15 --> lld_t2_f16\n    lld_t2_f15 --> lld_t2_f16\n    lld_t2_f16 --> lld_t2_f17\n    lld_t2_f16 --> lld_t2_f17\n    lld_t2_f17 --> lld_t2_f18\n    lld_t2_f18 ==>|yes| lld_t2_f19\n    lld_t2_f19 ==>|yes| lld_t2_f20\n    lld_t2_f19 ==>|no| lld_t2_f21\n    lld_t2_f21 ==>|yes| lld_t2_f22\n    lld_t2_f20 --> lld_t2_f23\n    lld_t2_f22 --> lld_t2_f23\n    lld_t2_f21 --> lld_t2_f23\n    lld_t2_f18 --> lld_t2_f23\n    lld_t2_f23 ==>|yes| lld_t2_f24\n    lld_t2_f24 --> lld_t2_f25\n    lld_t2_f25 ==>|yes| lld_t2_f26\n    lld_t2_f26 --> lld_t2_f27\n    lld_t2_f25 --> lld_t2_f27\n    lld_t2_f27 ==>|yes| lld_t2_f28\n    lld_t2_f28 -.->|next cycle| lld_t2_f2\n    lld_t2_f27 -.->|next cycle| lld_t2_f2\n    lld_t2_f23 -.->|next cycle| lld_t2_f2\n    linkStyle 0 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 1 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 2 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 3 stroke:#2ecf82,stroke-width:2.5px\n    linkStyle 4 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 5 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 6 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 7 stroke:#2ecf82,stroke-width:2.5px\n    linkStyle 8 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 9 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 10 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 11 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 12 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 13 stroke:#e2703a,stroke-width:2.5px\n    linkStyle 14 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 15 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 16 stroke:#a97fe0,stroke-width:2px\n    linkStyle 17 stroke:#a97fe0,stroke-width:2px\n    linkStyle 18 stroke:#a97fe0,stroke-width:2px\n    linkStyle 19 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 20 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 21 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 22 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 23 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 24 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 25 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 26 stroke:#2ecf82,stroke-width:2.5px\n    linkStyle 27 stroke:#2ecf82,stroke-width:2.5px\n    linkStyle 28 stroke:#e2703a,stroke-width:2.5px\n    linkStyle 29 stroke:#e2703a,stroke-width:2.5px\n    linkStyle 30 stroke:#e2703a,stroke-width:2.5px\n    linkStyle 31 stroke:#e2703a,stroke-width:2.5px\n    linkStyle 32 stroke:#e2703a,stroke-width:2.5px\n    linkStyle 33 stroke:#a97fe0,stroke-width:2px\n    linkStyle 34 stroke:#a97fe0,stroke-width:2px\n    linkStyle 35 stroke:#a97fe0,stroke-width:2px\n    linkStyle 36 stroke:#a97fe0,stroke-width:2px\n    linkStyle 37 stroke:#a97fe0,stroke-width:2px\n    linkStyle 38 stroke:#a97fe0,stroke-width:2px\n    linkStyle 39 stroke:#a97fe0,stroke-width:2px\n    linkStyle 40 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 41 stroke:#2ecf82,stroke-width:2.5px\n    linkStyle 42 stroke:#2ecf82,stroke-width:2.5px\n    linkStyle 43 stroke:#e2703a,stroke-width:2.5px\n    linkStyle 44 stroke:#2ecf82,stroke-width:2.5px\n    linkStyle 45 stroke:#e2703a,stroke-width:2.5px\n    linkStyle 46 stroke:#2ecf82,stroke-width:2.5px\n    linkStyle 47 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 48 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 49 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 50 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 51 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 52 stroke:#2ecf82,stroke-width:2.5px\n    linkStyle 53 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 54 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 55 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 56 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 57 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 58 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 59 stroke:#a97fe0,stroke-width:2px\n    linkStyle 60 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 61 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 62 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 63 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 64 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 65 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 66 stroke:#4aa3df,stroke-width:1.5px\n    linkStyle 67 stroke:#4aa3df,stroke-width:1.5px\n    linkStyle 68 stroke:#4aa3df,stroke-width:1.5px\n    linkStyle 69 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 70 stroke:#2ecf82,stroke-width:2.5px\n    linkStyle 71 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 72 stroke:#2ecf82,stroke-width:2.5px\n    linkStyle 73 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 74 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 75 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 76 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 77 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 78 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 79 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 80 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 81 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 82 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 83 stroke:#2ecf82,stroke-width:2.5px\n    linkStyle 84 stroke:#2ecf82,stroke-width:2.5px\n    linkStyle 85 stroke:#e2703a,stroke-width:2.5px\n    linkStyle 86 stroke:#2ecf82,stroke-width:2.5px\n    linkStyle 87 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 88 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 89 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 90 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 91 stroke:#2ecf82,stroke-width:2.5px\n    linkStyle 92 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 93 stroke:#2ecf82,stroke-width:2.5px\n    linkStyle 94 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 95 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 96 stroke:#2ecf82,stroke-width:2.5px\n    linkStyle 97 stroke:#a97fe0,stroke-width:2px\n    linkStyle 98 stroke:#a97fe0,stroke-width:2px\n    linkStyle 99 stroke:#a97fe0,stroke-width:2px\n    classDef lldEntry fill:#1f6feb,stroke:#4c8dff,color:#ffffff,stroke-width:2px\n    classDef lldDecision fill:#3a2f12,stroke:#d9a441,color:#f2e3c0,stroke-width:2px\n    classDef lldError fill:#3a1e12,stroke:#e2703a,color:#ffd9c7,stroke-width:2px\n    classDef lldOutput fill:#123324,stroke:#2ecf82,color:#c9f5e0,stroke-width:2px\n    classDef lldTx fill:#12283a,stroke:#4aa3df,color:#cfe8f7,stroke-width:2px\n    classDef lldTimer fill:#2b1f3a,stroke:#a97fe0,color:#e3d5f7,stroke-width:2px\n    class lld_t0_f1 lldEntry\n    class lld_t0_f4 lldDecision\n    class lld_t0_f5 lldDecision\n    class lld_t0_f7 lldDecision\n    class lld_t0_f9 lldOutput\n    class lld_t0_f10 lldDecision\n    class lld_t0_f11 lldDecision\n    class lld_t0_f12 lldError\n    class lld_t0_f13 lldDecision\n    class lld_t1_f1 lldEntry\n    class lld_t1_f6 lldDecision\n    class lld_t1_f7 lldDecision\n    class lld_t1_f8 lldDecision\n    class lld_t1_f9 lldDecision\n    class lld_t1_f10 lldError\n    class lld_t1_f11 lldDecision\n    class lld_t1_f12 lldError\n    class lld_t1_f13 lldDecision\n    class lld_t1_f14 lldDecision\n    class lld_t1_f15 lldDecision\n    class lld_t1_f16 lldDecision\n    class lld_t1_f17 lldOutput\n    class lld_t1_f18 lldDecision\n    class lld_t1_f20 lldDecision\n    class lld_t1_f22 lldDecision\n    class lld_t1_f24 lldDecision\n    class lld_t1_f25 lldDecision\n    class lld_t1_f26 lldTimer\n    class lld_t2_f1 lldEntry\n    class lld_t2_f5 lldDecision\n    class lld_t2_f7 lldTx\n    class lld_t2_f8 lldTx\n    class lld_t2_f9 lldTx\n    class lld_t2_f10 lldDecision\n    class lld_t2_f11 lldTx\n    class lld_t2_f12 lldDecision\n    class lld_t2_f14 lldDecision\n    class lld_t2_f15 lldDecision\n    class lld_t2_f16 lldDecision\n    class lld_t2_f18 lldDecision\n    class lld_t2_f19 lldDecision\n    class lld_t2_f21 lldDecision\n    class lld_t2_f23 lldDecision\n    class lld_t2_f24 lldTx\n    class lld_t2_f25 lldDecision\n    class lld_t2_f26 lldOutput\n    class lld_t2_f27 lldDecision\n    class lld_t2_f28 lldOutput"
+    },
+    "sequence": {
+      "title": "Sequence Diagram",
+      "mermaid": "sequenceDiagram\n  participant Boot as app_main and app_start\n  participant Port as DrillGuard ESP32 runtime\n  participant Timer as Sample timer\n  participant Acquire as dg_acquire task\n  participant Sensors as ADC, GPIO, and MPU\n  participant RPM as RPM edge capture\n  participant Process as dg_process task\n  participant Analysis as dg_feed analysis\n  participant Indication as LEDs and buzzer\n  participant OLED as I2C OLED\n  participant Comms as dg_comms task\n  participant USB as USB Serial/JTAG\n\n  Boot->>Port: Start runtime with drillguard_port_start\n  Port->>Acquire: Create acquisition task\n  Port->>Process: Create processing task\n  Port->>Comms: Create communications task\n  loop Sample timer notifications at APP_SAMPLE_US 5000\n    Timer->>Acquire: Notify acquisition task\n    RPM-->>Acquire: Provide captured pulse period\n    Acquire->>Sensors: Read ADC channel 0 and cycle GPIO 6\n    Acquire->>Sensors: Read MPU acceleration over I2C GPIO 8 and 9\n    Acquire->>Process: Queue timestamped sample\n    Process->>Analysis: Call dg_feed with sample\n    Analysis-->>Process: Update calibration, features, and machine state\n    Process-->>Acquire: Publish latest result snapshot\n    Acquire->>Acquire: Check sample validity, freshness, and current limit\n    alt Safety condition fails or result is stale\n      Acquire->>Indication: Assert abnormal alarm outputs\n    else Sample and result pass checks\n      Acquire->>Indication: Drive outputs from result state\n    end\n    opt OLED ready for update\n      Acquire->>OLED: Send display position or frame chunk over I2C\n    end\n    opt USB command or telemetry work\n      Comms->>USB: Read command and write acknowledgment or telemetry\n    end\n  end",
+      "participants": [
+        "Boot",
+        "Port",
+        "Timer",
+        "Acquire",
+        "Sensors",
+        "RPM",
+        "Process",
+        "Analysis",
+        "Indication",
+        "OLED",
+        "Comms",
+        "USB"
+      ],
+      "generated_from": [
+        "main/entry.c",
+        "firmware/configs/app_config.h",
+        "firmware/platforms/esp32/drillguard_port.c"
+      ],
+      "grounding": 0.16666667,
+      "authored_by_model": true,
+      "fallback_mermaid": "sequenceDiagram\n    autonumber\n    participant dg_process as Task dg_process\n    participant dg_comms as Task dg_comms\n    participant dg_acquire as Task dg_acquire\n    participant boot as Boot / app_main\n    boot->>dg_process: creates\n    boot->>dg_comms: creates\n    boot->>dg_acquire: creates\n    loop task cycle\n        dg_process->>boot: dg_init(&context)\n        dg_process->>boot: Loop forever\n        dg_process->>boot: (xQueueReceive(sample_queue, &record, p…\n        alt (prior_drops != sample_drops)\n            dg_process->>boot: dg_feed(&context)\n        else no\n            dg_process-->>dg_process: dg_feed(&context)\n        end\n        dg_process->>boot: (xQueueReceive(command_queue, &command,…\n        alt (xQueueReceive(command_queue, &command,…\n            dg_process->>boot: dg_command(&context)\n        else no\n            dg_process-->>dg_process: (xQueueOverwrite(snapshot_queue, &snaps…\n        end\n        dg_process->>boot: snprintf(ack.text)\n        dg_process->>boot: (length #lt; 0 || (size_t)length #gt;= sizeof…\n        alt (length #lt; 0 || (size_t)length #gt;= sizeof…\n            dg_process->>boot: (xQueueOverwrite(snapshot_queue, &snaps…\n        else no\n            dg_process-->>dg_process: (xQueueOverwrite(snapshot_queue, &snaps…\n        end\n        alt (xQueueOverwrite(snapshot_queue, &snaps…\n            dg_process->>boot: ESP_LOGE(TAG)\n        else no\n            dg_process-->>dg_process: (context.result.cycle_event && xQueueSe…\n        end\n        dg_process->>boot: (context.result.cycle_event && xQueueSe…\n    end\n    loop task cycle\n        dg_comms->>boot: Loop forever\n        dg_comms->>boot: esp_timer_get_time()\n        dg_comms->>boot: usb_serial_jtag_read_bytes(input)\n        dg_comms->>boot: Loop while n #lt; received\n        dg_comms->>boot: (byte == '\\r')\n        alt (byte == '\\r')\n            dg_comms->>boot: (byte == '\\n')\n        else no\n            dg_comms-->>dg_comms: (byte == '\\n')\n        end\n        alt (byte == '\\n')\n            dg_comms->>boot: (!discard_line && command_length #gt; 0U)\n        else no\n            dg_comms-->>dg_comms: ((unsigned char)byte #lt; 32U || (unsigned…\n        end\n        alt (!discard_line && command_length #gt; 0U)\n            dg_comms->>boot: (xQueueSend(command_queue, &command, 0U…\n        else no\n            dg_comms-->>dg_comms: (discard_line)\n        end\n        dg_comms->>boot: (pending == 0U)\n        alt (pending == 0U)\n            dg_comms->>boot: (xQueueReceive(ack_queue, &ack, 0U) == …\n        else no\n            dg_comms-->>dg_comms: (pending #gt; 0U)\n        end\n        alt (xQueueReceive(ack_queue, &ack, 0U) == …\n            dg_comms->>boot: snprintf(tx)\n        else no\n            dg_comms-->>dg_comms: (xQueueReceive(event_queue, &snapshot, …\n        end\n        alt (xQueueReceive(event_queue, &snapshot, …\n            dg_comms->>boot: dg_serialize(tx)\n        else no\n            dg_comms-->>dg_comms: ((uint32_t)(now_ms - last_telemetry) #gt;=…\n        end\n        alt ((uint32_t)(now_ms - last_telemetry) #gt;=…\n            dg_comms->>boot: dg_serialize(tx)\n        else no\n            dg_comms-->>dg_comms: (pending #gt; 0U)\n        end\n        dg_comms->>boot: (pending #gt; 0U)\n        dg_comms->>boot: (pending #gt; 0U)\n        dg_comms->>boot: (pending #gt; 0U)\n        alt (pending #gt; 0U)\n            dg_comms->>boot: usb_serial_jtag_write_bytes(tx + sent)\n        else no\n            dg_comms-->>dg_comms: vTaskDelay(pdMS_TO_TICKS(DG_MONITOR_TICK_MS))\n        end\n        dg_comms->>boot: (written #gt; 0)\n        alt (written #gt; 0)\n            dg_comms->>boot: (sent == pending)\n        else no\n            dg_comms-->>dg_comms: (sent == pending)\n        end\n        alt (sent == pending)\n            dg_comms->>boot: vTaskDelay(pdMS_TO_TICKS(DG_MONITOR_TICK_MS))\n        else no\n            dg_comms-->>dg_comms: vTaskDelay(pdMS_TO_TICKS(DG_MONITOR_TICK_MS))\n        end\n    end\n    loop task cycle\n        dg_acquire->>boot: Loop forever\n        dg_acquire->>boot: ulTaskNotifyTake(pdTRUE)\n        dg_acquire->>boot: esp_timer_get_time()\n        dg_acquire->>boot: (!sample-#gt;timing_valid)\n        alt (!sample-#gt;timing_valid)\n            dg_acquire->>boot: dg_rpm_read(now_us)\n        else no\n            dg_acquire-->>dg_acquire: dg_rpm_read(now_us)\n        end\n        dg_acquire->>boot: gpio_get_level(BOARD_CYCLE_GPIO)\n        dg_acquire->>boot: adc_oneshot_read(adc)\n        dg_acquire->>boot: adc_cali_raw_to_voltage(calibration)\n        dg_acquire->>boot: (mpu_ready)\n        alt (mpu_ready)\n            dg_acquire->>boot: i2c_master_transmit_receive(mpu)\n        else no\n            dg_acquire-->>dg_acquire: (xQueueSend(sample_queue, &record, 0U) …\n        end\n        dg_acquire->>boot: (sample-#gt;mpu_valid)\n        alt (sample-#gt;mpu_valid)\n            dg_acquire->>boot: Loop while axis #lt; 3U\n        else no\n            dg_acquire-->>dg_acquire: (xQueueSend(sample_queue, &record, 0U) …\n        end\n        dg_acquire->>boot: (xQueueSend(sample_queue, &record, 0U) …\n        alt (xQueueSend(sample_queue, &record, 0U) …\n            dg_acquire->>boot: (xQueuePeek(snapshot_queue, &snapshot, …\n        else no\n            dg_acquire-->>dg_acquire: (xQueuePeek(snapshot_queue, &snapshot, …\n        end\n        alt (xQueuePeek(snapshot_queue, &snapshot, …\n            dg_acquire->>boot: (sensor_fault || !sample-#gt;timing_valid …\n        else no\n            dg_acquire-->>dg_acquire: (sensor_fault || !sample-#gt;timing_valid …\n        end\n        alt (sensor_fault || !sample-#gt;timing_valid …\n            dg_acquire->>boot: dg_alert(state)\n        else no\n            dg_acquire-->>dg_acquire: dg_alert(state)\n        end\n        dg_acquire->>boot: ((uint64_t)esp_timer_get_time() - now_u…\n        alt ((uint64_t)esp_timer_get_time() - now_u…\n            dg_acquire->>boot: (!mpu_ready || !oled_ready)\n        else no\n            dg_acquire-->>dg_acquire: (!mpu_ready && scan_address #lt;= DG_SCAN_…\n        end\n        alt (!mpu_ready || !oled_ready)\n            dg_acquire->>boot: dg_recover(sample-#gt;time_ms)\n        else no\n            dg_acquire-->>dg_acquire: (++display_divider #gt;= 4U)\n        end\n        alt (++display_divider #gt;= 4U)\n            dg_acquire->>boot: dg_display(&snapshot)\n        else no\n            dg_acquire-->>dg_acquire: (!mpu_ready && scan_address #lt;= DG_SCAN_…\n        end\n        dg_acquire->>boot: (!mpu_ready && scan_address #lt;= DG_SCAN_…\n        dg_acquire->>boot: (!mpu_ready && scan_address #lt;= DG_SCAN_…\n        dg_acquire->>boot: (error == ESP_OK)\n        alt (error == ESP_OK)\n            dg_acquire->>boot: ESP_LOGI(TAG)\n        else no\n            dg_acquire-->>dg_acquire: (scan_address #gt; DG_SCAN_LAST)\n        end\n        dg_acquire->>boot: (scan_address #gt; DG_SCAN_LAST)\n    end"
+    },
+    "model_pass_expected": true,
+    "model_pass_revision": "84e7c69141c83e31034ec224afe88a9a",
+    "model_pass_prompt_version": "1"
+  },
+  "change_log": [],
+  "unresolved": [],
+  "read_only": false,
+  "graph_version": 3,
+  "generation": {
+    "mode": "hybrid_refine",
+    "model": "local_openai_proxy/gpt-6-luna",
+    "triggered_by": "design_doc_button",
+    "analyzed_at_ms": 1797568226415,
+    "input_files": [
+      "CMakeLists.txt",
+      "firmware/app/app.c",
+      "firmware/app/app.h",
+      "firmware/bsp/board.c",
+      "firmware/bsp/board.h",
+      "firmware/configs/app_config.h",
+      "firmware/configs/build_config.h",
+      "firmware/configs/feature_config.h",
+      "firmware/configs/platform_config.h",
+      "firmware/interfaces/drillguard_port.h",
+      "firmware/modules/drillguard.c",
+      "firmware/modules/drillguard.h",
+      "firmware/osal/osal.h",
+      "firmware/platforms/esp32/drillguard_port.c",
+      "firmware/platforms/esp32/osal_freertos.c",
+      "firmware/utils/helpers/helpers.c",
+      "firmware/utils/helpers/helpers.h",
+      "firmware/utils/logger/logger.c",
+      "firmware/utils/logger/logger.h",
+      "main/CMakeLists.txt",
+      "main/entry.c",
+      "main/firmgen_sources.cmake",
+      "sdkconfig",
+      "sdkconfig.defaults"
+    ],
+    "token_usage": {
+      "prompt_tokens": 14004,
+      "completion_tokens": 2049
+    },
+    "refine": {
+      "revision": "84e7c69141c83e31034ec224afe88a9a",
+      "inputs_key": "bbef138a2cbf262a3b9c4a0f1e9c390e",
+      "model": "local_openai_proxy/gpt-6-luna",
+      "patch": {
+        "nodes": [
+          {
+            "id": "green_gpio",
+            "node_type": "gpio_output",
+            "label": "GREEN GPIO (GPIO 15, APP_GREEN_GPIO)",
+            "layer": "physical",
+            "properties": {
+              "pin": 15
+            },
+            "source_refs": [
+              {
+                "file": "firmware/configs/app_config.h",
+                "line": 13
+              },
+              {
+                "file": "firmware/platforms/esp32/drillguard_port.c",
+                "line": 387
+              }
+            ],
+            "confidence": 0.99,
+            "authority": "agent",
+            "ai_summary": "GPIO 15 is configured as the green indicator output during hardware initialization.",
+            "editable_fields": [
+              "pin"
+            ]
+          },
+          {
+            "id": "red_gpio",
+            "node_type": "gpio_output",
+            "label": "RED GPIO (GPIO 16, APP_RED_GPIO)",
+            "layer": "physical",
+            "properties": {
+              "pin": 16
+            },
+            "source_refs": [
+              {
+                "file": "firmware/configs/app_config.h",
+                "line": 14
+              },
+              {
+                "file": "firmware/platforms/esp32/drillguard_port.c",
+                "line": 387
+              }
+            ],
+            "confidence": 0.99,
+            "authority": "agent",
+            "ai_summary": "GPIO 16 is configured as the red indicator output during hardware initialization.",
+            "editable_fields": [
+              "pin"
+            ]
+          },
+          {
+            "id": "buzzer_gpio",
+            "node_type": "gpio_output",
+            "label": "BUZZER GPIO (GPIO 17, APP_BUZZER_GPIO)",
+            "layer": "physical",
+            "properties": {
+              "pin": 17
+            },
+            "source_refs": [
+              {
+                "file": "firmware/configs/app_config.h",
+                "line": 15
+              },
+              {
+                "file": "firmware/platforms/esp32/drillguard_port.c",
+                "line": 387
+              }
+            ],
+            "confidence": 0.99,
+            "authority": "agent",
+            "ai_summary": "GPIO 17 is configured as the buzzer output during hardware initialization.",
+            "editable_fields": [
+              "pin"
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "id": "boot_to_green_gpio",
+            "from": "boot",
+            "to": "green_gpio",
+            "source_port": "boot_boot_out_0",
+            "target_port": "green_gpio_exec_in_0",
+            "label": "initialize output",
+            "confidence": 0.96,
+            "authority": "agent",
+            "source_refs": [
+              {
+                "file": "firmware/platforms/esp32/drillguard_port.c",
+                "line": 387
+              }
+            ]
+          },
+          {
+            "id": "boot_to_red_gpio",
+            "from": "boot",
+            "to": "red_gpio",
+            "source_port": "boot_boot_out_0",
+            "target_port": "red_gpio_exec_in_0",
+            "label": "initialize output",
+            "confidence": 0.96,
+            "authority": "agent",
+            "source_refs": [
+              {
+                "file": "firmware/platforms/esp32/drillguard_port.c",
+                "line": 387
+              }
+            ]
+          },
+          {
+            "id": "boot_to_buzzer_gpio",
+            "from": "boot",
+            "to": "buzzer_gpio",
+            "source_port": "boot_boot_out_0",
+            "target_port": "buzzer_gpio_exec_in_0",
+            "label": "initialize output",
+            "confidence": 0.96,
+            "authority": "agent",
+            "source_refs": [
+              {
+                "file": "firmware/platforms/esp32/drillguard_port.c",
+                "line": 387
+              }
+            ]
+          }
+        ],
+        "layers": {
+          "physical": [],
+          "runtime": [],
+          "network": [],
+          "system": []
+        },
+        "summary": {
+          "headline": "Resolved the indirect GPIO configuration by correcting the indicator and buzzer pins to outputs.",
+          "warnings": []
+        },
+        "unresolved": []
+      }
+    }
+  },
+  "sync_metadata": {
+    "project_file": "",
+    "content_hash": "",
+    "pending_patches": []
+  },
+  "validation_state": {
+    "valid": true,
+    "error_count": 0,
+    "warning_count": 0,
+    "validated_at_ms": 1797568266002
+  }
+}

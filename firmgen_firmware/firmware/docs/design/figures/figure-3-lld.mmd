@@ -1,0 +1,42 @@
+flowchart TD
+  subgraph AcquireTask["dg_acquire task"]
+    a_wait["Wait for sample-timer notification<br/>firmware/platforms/esp32/drillguard_port.c: …"]
+    a_read["Read RPM, cycle input, ADC, and MPU sample<br/>firmware/platforms/esp32/drillguard_…"]
+    a_queue["Queue sample for processing<br/>firmware/platforms/esp32/drillguard_port.c: dg_acqu…"]
+    a_snapshot["Read latest result and check safety conditions<br/>firmware/platforms/esp32/drillgu…"]
+    a_valid{"Is the sample and latest result safe? — firmware/platforms/esp32/drillguard_por…"}
+    a_alert["Drive LEDs and buzzer from selected state<br/>firmware/platforms/esp32/drillguard_p…"]
+    a_recover["Advance sensor or OLED recovery, or display update<br/>firmware/platforms/esp32/dri…"]
+    a_wait --> a_read
+    a_read --> a_queue
+    a_queue --> a_snapshot
+    a_snapshot --> a_valid
+    a_valid -->|yes| a_alert
+    a_valid -->|no, use abnormal alarm state| a_alert
+    a_alert --> a_recover
+    a_recover -->|next 5 ms timer notification| a_wait
+  end
+
+  subgraph ProcessTask["dg_process task"]
+    p_receive["Receive queued acquisition record<br/>firmware/platforms/esp32/drillguard_port.c: d…"]
+    p_feed["Update calibration, features, cycles, and state<br/>firmware/modules/drillguard.c: …"]
+    p_ready{"Is a result or event ready to publish? — firmware/platforms/esp32/drillguard_po…"}
+    p_snapshot["Publish result snapshot<br/>firmware/platforms/esp32/drillguard_port.c: dg_process_…"]
+    p_receive --> p_feed
+    p_feed --> p_ready
+    p_ready -->|yes| p_snapshot
+    p_ready -->|no| p_receive
+    p_snapshot --> p_receive
+  end
+
+  subgraph CommsTask["dg_comms task"]
+    c_wait["Service USB communications<br/>firmware/platforms/esp32/drillguard_port.c: dg_comms…"]
+    c_command{"Was a USB command received? — firmware/platforms/esp32/drillguard_port.c: dg_co…"}
+    c_apply["Apply command to processing context<br/>firmware/platforms/esp32/drillguard_port.c:…"]
+    c_reply["Send command acknowledgment or telemetry over USB<br/>firmware/platforms/esp32/dril…"]
+    c_wait --> c_command
+    c_command -->|yes| c_apply
+    c_apply --> c_reply
+    c_command -->|no| c_reply
+    c_reply --> c_wait
+  end

@@ -1,0 +1,57 @@
+flowchart TD
+  subgraph Startup["Startup"]
+    entry["ESP-IDF entry<br/>main/entry.c: app_main"]
+    app["Application start<br/>firmware/app/app.c: app_start"]
+    port["ESP32-S3 runtime setup<br/>firmware/platforms/esp32/drillguard_port.c: drillguard_p…"]
+    entry -->|app_start| app
+    app -->|drillguard_port_start| port
+  end
+
+  subgraph Runtime["DrillGuard runtime"]
+    acquire["Sensor acquisition task<br/>dg_acquire_task"]
+    process["Sample processing task<br/>dg_process_task"]
+    comms["USB communications task<br/>dg_comms_task"]
+    analysis["Vibration and machine-state analysis<br/>firmware/modules/drillguard.c: dg_feed"]
+    port -->|xTaskCreate| acquire
+    port -->|xTaskCreate| process
+    port -->|xTaskCreate| comms
+    acquire -->|sample_queue| process
+    process -->|dg_feed| analysis
+    process -->|snapshot_queue| acquire
+    process -->|snapshot_queue| comms
+  end
+
+  subgraph Sensors["Acquisition inputs"]
+    i2c["I2C bus<br/>SDA GPIO 8, SCL GPIO 9"]
+    mpu["Accelerometer<br/>MPU address 0x68"]
+    adc["Current sensor ADC input<br/>ADC channel 0, GPIO 1"]
+    cycle["Cycle sensor input<br/>GPIO 6"]
+    rpm["RPM pulse input<br/>GPIO 7"]
+    rpm_isr["RPM edge capture<br/>dg_rpm_interrupt"]
+    i2c -->|i2c_master_transmit_receive| mpu
+    mpu -->|acceleration samples| acquire
+    adc -->|adc_oneshot_read| acquire
+    cycle -->|gpio_get_level| acquire
+    rpm -->|falling-edge interrupt| rpm_isr
+    rpm_isr -->|captured pulse period| acquire
+  end
+
+  subgraph LocalOutputs["Local indication"]
+    green["Green status LED<br/>GPIO 15"]
+    red["Red alarm LED<br/>GPIO 16"]
+    buzzer["Buzzer driver<br/>GPIO 17"]
+    acquire -->|gpio_set_level| green
+    acquire -->|gpio_set_level| red
+    acquire -->|gpio_set_level| buzzer
+  end
+
+  subgraph Display["Display"]
+    oled["OLED display<br/>I2C address 0x3C or 0x3D"]
+    acquire -->|i2c_master_transmit| i2c
+    i2c -->|I2C transactions| oled
+  end
+
+  subgraph HostLink["Host link"]
+    usb["USB Serial/JTAG<br/>ESP-IDF USB Serial/JTAG"]
+    comms -->|USB command and telemetry I/O| usb
+  end

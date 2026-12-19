@@ -1,0 +1,30 @@
+{
+  "schema_version": "3.0.0",
+  "view": "hld",
+  "revision": "84e7c69141c83e31034ec224afe88a9a",
+  "graph_version": 3,
+  "generated_at_ms": 1797568266019,
+  "mermaid": "flowchart TD\n  subgraph Startup[\"Startup\"]\n    entry[\"ESP-IDF entry<br/>main/entry.c: app_main\"]\n    app[\"Application start<br/>firmware/app/app.c: app_start\"]\n    port[\"ESP32-S3 runtime setup<br/>firmware/platforms/esp32/drillguard_port.c: drillguard_p…\"]\n    entry -->|app_start| app\n    app -->|drillguard_port_start| port\n  end\n\n  subgraph Runtime[\"DrillGuard runtime\"]\n    acquire[\"Sensor acquisition task<br/>dg_acquire_task\"]\n    process[\"Sample processing task<br/>dg_process_task\"]\n    comms[\"USB communications task<br/>dg_comms_task\"]\n    analysis[\"Vibration and machine-state analysis<br/>firmware/modules/drillguard.c: dg_feed\"]\n    port -->|xTaskCreate| acquire\n    port -->|xTaskCreate| process\n    port -->|xTaskCreate| comms\n    acquire -->|sample_queue| process\n    process -->|dg_feed| analysis\n    process -->|snapshot_queue| acquire\n    process -->|snapshot_queue| comms\n  end\n\n  subgraph Sensors[\"Acquisition inputs\"]\n    i2c[\"I2C bus<br/>SDA GPIO 8, SCL GPIO 9\"]\n    mpu[\"Accelerometer<br/>MPU address 0x68\"]\n    adc[\"Current sensor ADC input<br/>ADC channel 0, GPIO 1\"]\n    cycle[\"Cycle sensor input<br/>GPIO 6\"]\n    rpm[\"RPM pulse input<br/>GPIO 7\"]\n    rpm_isr[\"RPM edge capture<br/>dg_rpm_interrupt\"]\n    i2c -->|i2c_master_transmit_receive| mpu\n    mpu -->|acceleration samples| acquire\n    adc -->|adc_oneshot_read| acquire\n    cycle -->|gpio_get_level| acquire\n    rpm -->|falling-edge interrupt| rpm_isr\n    rpm_isr -->|captured pulse period| acquire\n  end\n\n  subgraph LocalOutputs[\"Local indication\"]\n    green[\"Green status LED<br/>GPIO 15\"]\n    red[\"Red alarm LED<br/>GPIO 16\"]\n    buzzer[\"Buzzer driver<br/>GPIO 17\"]\n    acquire -->|gpio_set_level| green\n    acquire -->|gpio_set_level| red\n    acquire -->|gpio_set_level| buzzer\n  end\n\n  subgraph Display[\"Display\"]\n    oled[\"OLED display<br/>I2C address 0x3C or 0x3D\"]\n    acquire -->|i2c_master_transmit| i2c\n    i2c -->|I2C transactions| oled\n  end\n\n  subgraph HostLink[\"Host link\"]\n    usb[\"USB Serial/JTAG<br/>ESP-IDF USB Serial/JTAG\"]\n    comms -->|USB command and telemetry I/O| usb\n  end",
+  "title": "High-Level Design",
+  "node_notes": {
+    "rpm_isr": "The interrupt handler rejects close glitches and records accepted pulse periods under a critical section. firmware/platforms/esp32/drillguard_port.c implements this in dg_rpm_interrupt.",
+    "adc": "ADC channel 0 is read and calibrated as the current-sensor input. The channel read is in dg_acquire_task, and app_config.h assigns the current input to GPIO 1.",
+    "process": "The processing task consumes acquisition records and publishes result snapshots for the other tasks. The task and queue relationships are present in drillguard_port.c.",
+    "oled": "The OLED receives state and measurement graphics through I2C transactions. drillguard_port.c probes addresses 0x3C and 0x3D and sends initialization and display chunks.",
+    "analysis": "The portable analysis updates calibration, vibration and current features, cycle counts, and machine state. firmware/modules/drillguard.c implements this in dg_feed.",
+    "cycle": "The cycle input is sampled as a GPIO level by the acquisition task. Its GPIO 6 assignment and active level are defined in app_config.h and board.h.",
+    "port": "The ESP32 runtime owns hardware setup, queues, and task startup. firmware/platforms/esp32/drillguard_port.c provides drillguard_port_start.",
+    "green": "The green status LED is driven by the acquisition task according to the selected machine state. GPIO 15 and the active-high alert level are defined in app_config.h and board.h.",
+    "rpm": "RPM pulses arrive on GPIO 7 and are used to calculate spindle speed. The pin assignment is in app_config.h, and drillguard_port.c installs and services the pulse capture.",
+    "app": "The application layer delegates startup to the platform port without owning hardware. firmware/app/app.c implements this through app_start.",
+    "red": "The red alarm LED is driven by the acquisition task for warning or abnormal states. GPIO 16 and its active-high level are defined in app_config.h and board.h.",
+    "entry": "The ESP-IDF entry shim calls the application startup function. This is the evidenced boot path in main/entry.c.",
+    "i2c": "This bus connects the MPU and OLED to the ESP32 runtime. firmware/configs/app_config.h sets SDA to GPIO 8 and SCL to GPIO 9.",
+    "acquire": "The acquisition task reads sensors, drives local alert outputs, and performs bounded recovery and display work. Its role and I2C and ADC ownership are documented in drillguard_port.c.",
+    "buzzer": "The buzzer output is driven by the acquisition task, with abnormal-state pulsing governed by APP_BUZZER_HALF_PERIOD_MS. GPIO 17 is defined in app_config.h.",
+    "usb": "USB Serial/JTAG is a step in this firmware's runtime flow. The cite ESP-IDF USB Serial/JTAG is the source evidence for it.",
+    "comms": "The communications task owns USB interaction rather than network connectivity. drillguard_port.c identifies USB Serial/JTAG as its I/O path.",
+    "mpu": "The MPU supplies acceleration samples used by DrillGuard analysis. firmware/configs/app_config.h specifies address 0x68, and drillguard_port.c reads its acceleration registers."
+  },
+  "authored_by_model": true
+}

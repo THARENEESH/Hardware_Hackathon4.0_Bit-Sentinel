@@ -1,0 +1,1597 @@
+{
+  "schema_version": "1.1.0",
+  "doc_id": "FDS-DRILLGUARD-001",
+  "title": "Firmware Design Specification — drillguard",
+  "provenance": {
+    "project_name": "drillguard",
+    "pir_revision": "84e7c69141c83e31034ec224afe88a9a",
+    "board_id": "glyph-s3",
+    "target_chip": "esp32s3",
+    "generated_at_ms": 1797568267225,
+    "analyzed_file_count": 24,
+    "diagrams_approved": false
+  },
+  "sections": [
+    {
+      "id": "purpose",
+      "number": "1",
+      "title": "Purpose and Scope",
+      "blocks": [
+        {
+          "block": "subheading",
+          "number": "1.1",
+          "title": "Source Basis"
+        },
+        {
+          "block": "table",
+          "columns": [
+            {
+              "header": "Source",
+              "decision_column": false
+            },
+            {
+              "header": "Use in this specification",
+              "decision_column": false
+            }
+          ],
+          "rows": [
+            [
+              "Analysed project sources (24 files)",
+              "Primary input. Every module, task flow, pin binding and partition in this document is read from these files."
+            ],
+            [
+              "PIR revision 84e7c69141c83e31034ec224afe88a9a",
+              "The exact analysis this document describes. Regenerating after a source change produces a different revision."
+            ],
+            [
+              "Board record glyph-s3",
+              "Board-level resolution of pin names, peripherals and connectors."
+            ],
+            [
+              "Target esp32s3",
+              "Device capability reference for the peripherals the firmware configures."
+            ]
+          ]
+        },
+        {
+          "block": "subheading",
+          "number": "1.2",
+          "title": "Modelling Basis"
+        },
+        {
+          "block": "prose",
+          "text": "The structure of this document follows the information content of an IEEE 1016 software design description and the viewpoint structure of ISO/IEC/IEEE 42010. Interaction diagrams use UML sequence notation. The structure is a reference template; it does not claim certification to those standards."
+        },
+        {
+          "block": "subheading",
+          "number": "1.4",
+          "title": "Analysed Source Inventory"
+        },
+        {
+          "block": "table",
+          "columns": [
+            {
+              "header": "File",
+              "decision_column": false
+            },
+            {
+              "header": "Module",
+              "decision_column": false
+            },
+            {
+              "header": "Module kind",
+              "decision_column": false
+            },
+            {
+              "header": "Facts read from this file",
+              "decision_column": false
+            }
+          ],
+          "rows": [
+            [
+              "CMakeLists.txt",
+              "—",
+              "—",
+              "read; no facts cited from it"
+            ],
+            [
+              "firmware/app/app.c",
+              "app",
+              "application",
+              "1 include dependency(ies)"
+            ],
+            [
+              "firmware/app/app.h",
+              "app",
+              "application",
+              "read; no facts cited from it"
+            ],
+            [
+              "firmware/bsp/board.c",
+              "bsp",
+              "board",
+              "read; no facts cited from it"
+            ],
+            [
+              "firmware/bsp/board.h",
+              "bsp",
+              "board",
+              "1 include dependency(ies)"
+            ],
+            [
+              "firmware/configs/app_config.h",
+              "configs",
+              "configuration",
+              "7 topology element(s)"
+            ],
+            [
+              "firmware/configs/build_config.h",
+              "configs",
+              "configuration",
+              "read; no facts cited from it"
+            ],
+            [
+              "firmware/configs/feature_config.h",
+              "configs",
+              "configuration",
+              "read; no facts cited from it"
+            ],
+            [
+              "firmware/configs/platform_config.h",
+              "configs",
+              "configuration",
+              "read; no facts cited from it"
+            ],
+            [
+              "firmware/interfaces/drillguard_port.h",
+              "interfaces",
+              "module",
+              "read; no facts cited from it"
+            ],
+            [
+              "firmware/modules/drillguard.c",
+              "modules",
+              "module",
+              "read; no facts cited from it"
+            ],
+            [
+              "firmware/modules/drillguard.h",
+              "modules",
+              "module",
+              "1 include dependency(ies)"
+            ],
+            [
+              "firmware/osal/osal.h",
+              "osal",
+              "abstraction",
+              "read; no facts cited from it"
+            ],
+            [
+              "firmware/platforms/esp32/drillguard_port.c",
+              "platforms/esp32",
+              "platform",
+              "8 topology element(s); 3 include dependency(ies); 67 control-flow step(s)"
+            ],
+            [
+              "firmware/platforms/esp32/osal_freertos.c",
+              "platforms/esp32",
+              "platform",
+              "1 include dependency(ies)"
+            ],
+            [
+              "firmware/utils/helpers/helpers.c",
+              "utils/helpers",
+              "utility",
+              "read; no facts cited from it"
+            ],
+            [
+              "firmware/utils/helpers/helpers.h",
+              "utils/helpers",
+              "utility",
+              "read; no facts cited from it"
+            ],
+            [
+              "firmware/utils/logger/logger.c",
+              "utils/logger",
+              "utility",
+              "read; no facts cited from it"
+            ],
+            [
+              "firmware/utils/logger/logger.h",
+              "utils/logger",
+              "utility",
+              "read; no facts cited from it"
+            ],
+            [
+              "main/CMakeLists.txt",
+              "—",
+              "—",
+              "read; no facts cited from it"
+            ],
+            [
+              "main/entry.c",
+              "main",
+              "entrypoint",
+              "1 topology element(s); 1 include dependency(ies)"
+            ],
+            [
+              "main/firmgen_sources.cmake",
+              "—",
+              "—",
+              "read; no facts cited from it"
+            ],
+            [
+              "sdkconfig",
+              "—",
+              "—",
+              "read; no facts cited from it"
+            ],
+            [
+              "sdkconfig.defaults",
+              "—",
+              "—",
+              "read; no facts cited from it"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "system_context",
+      "number": "2",
+      "title": "System Context and Wiring Topology",
+      "blocks": [
+        {
+          "block": "note",
+          "text": "The diagrams in this document have not been marked reviewed in the Firmware Topology panel. They describe the analysed project as it stands; review them there before treating this document as approved."
+        },
+        {
+          "block": "figure",
+          "id": "fig1_wiring"
+        },
+        {
+          "block": "subheading",
+          "number": "2.1",
+          "title": "Wiring Control Table"
+        },
+        {
+          "block": "table",
+          "columns": [
+            {
+              "header": "Connection",
+              "decision_column": false
+            },
+            {
+              "header": "Baseline",
+              "decision_column": false
+            },
+            {
+              "header": "Editability",
+              "decision_column": false
+            },
+            {
+              "header": "Verification",
+              "decision_column": false
+            }
+          ],
+          "rows": [
+            [
+              "APP I2C Device SCL",
+              "GPIO 9",
+              "Platform — regenerated from the board configuration",
+              "Bus address acknowledges; pull-ups present."
+            ],
+            [
+              "APP I2C Device SDA",
+              "GPIO 8",
+              "Platform — regenerated from the board configuration",
+              "Bus address acknowledges; pull-ups present."
+            ],
+            [
+              "BUZZER GPIO (GPIO 17, APP_BUZZER_GPIO)",
+              "GPIO 17",
+              "User — editable in the node inspector",
+              "Pin is input-capable at the expected level."
+            ],
+            [
+              "CURRENT GPIO (GPIO 1, APP_CURRENT_GPIO)",
+              "GPIO 1",
+              "User — editable in the node inspector",
+              "Pin is input-capable at the expected level."
+            ],
+            [
+              "CYCLE GPIO (GPIO 6, APP_CYCLE_GPIO)",
+              "GPIO 6",
+              "User — editable in the node inspector",
+              "Pin is input-capable at the expected level."
+            ],
+            [
+              "GREEN GPIO (GPIO 15, APP_GREEN_GPIO)",
+              "GPIO 15",
+              "User — editable in the node inspector",
+              "Pin is input-capable at the expected level."
+            ],
+            [
+              "RED GPIO (GPIO 16, APP_RED_GPIO)",
+              "GPIO 16",
+              "User — editable in the node inspector",
+              "Pin is input-capable at the expected level."
+            ],
+            [
+              "RPM GPIO (GPIO 7, APP_RPM_GPIO)",
+              "GPIO 7",
+              "User — editable in the node inspector",
+              "Pin is input-capable at the expected level."
+            ]
+          ]
+        },
+        {
+          "block": "subheading",
+          "number": "2.2",
+          "title": "Dynamic Design Parameters"
+        },
+        {
+          "block": "table",
+          "columns": [
+            {
+              "header": "Parameter group",
+              "decision_column": false
+            },
+            {
+              "header": "Resolved baseline",
+              "decision_column": false
+            },
+            {
+              "header": "Still requires decision",
+              "decision_column": true
+            }
+          ],
+          "rows": [
+            [
+              "Peripherals",
+              "8 peripheral(s): APP I2C Device, ADC Reader, BUZZER GPIO (GPIO 17, APP_BUZZER_GPIO), CURRENT GPIO (GPIO 1, APP_CURRENT_GPIO), CYCLE GPIO (GPIO 6, APP_CYCLE_GPIO), GREEN GPIO (GPIO 15, APP_GREEN_GPIO), RED GPIO (GPIO 16, APP_RED_GPIO), RPM GPIO (GPIO 7, APP_RPM_GPIO); buses: i2c",
+              ""
+            ],
+            [
+              "Runtime",
+              "3 task(s): dg_acquire_task (aperiodic), dg_comms_task (aperiodic), dg_process_task (aperiodic)",
+              ""
+            ]
+          ]
+        },
+        {
+          "block": "subheading",
+          "number": "2.3",
+          "title": "Peripheral and Interface Configuration"
+        },
+        {
+          "block": "table",
+          "columns": [
+            {
+              "header": "Element",
+              "decision_column": false
+            },
+            {
+              "header": "Type",
+              "decision_column": false
+            },
+            {
+              "header": "Configured values",
+              "decision_column": false
+            },
+            {
+              "header": "Source",
+              "decision_column": false
+            }
+          ],
+          "rows": [
+            [
+              "Boot / app_main",
+              "system_init",
+              "target = esp32s3",
+              "main/entry.c"
+            ],
+            [
+              "CURRENT GPIO (GPIO 1, APP_CURRENT_GPIO)",
+              "gpio_input",
+              "pin = 1",
+              "firmware/configs/app_config.h"
+            ],
+            [
+              "RPM GPIO (GPIO 7, APP_RPM_GPIO)",
+              "gpio_input",
+              "pin = 7",
+              "firmware/configs/app_config.h"
+            ],
+            [
+              "CYCLE GPIO (GPIO 6, APP_CYCLE_GPIO)",
+              "gpio_input",
+              "pin = 6",
+              "firmware/configs/app_config.h"
+            ],
+            [
+              "GREEN GPIO (GPIO 15, APP_GREEN_GPIO)",
+              "gpio_input",
+              "pin = 15",
+              "firmware/configs/app_config.h:13"
+            ],
+            [
+              "RED GPIO (GPIO 16, APP_RED_GPIO)",
+              "gpio_input",
+              "pin = 16",
+              "firmware/configs/app_config.h:14"
+            ],
+            [
+              "BUZZER GPIO (GPIO 17, APP_BUZZER_GPIO)",
+              "gpio_input",
+              "pin = 17",
+              "firmware/configs/app_config.h:15"
+            ],
+            [
+              "Task dg_process",
+              "rtos_task",
+              "period_ms = 0.0; priority = 5; stack_size = 4096; task_name = dg_process",
+              "firmware/platforms/esp32/drillguard_port.c"
+            ],
+            [
+              "Task dg_comms",
+              "rtos_task",
+              "period_ms = 0.0; priority = 5; stack_size = 4096; task_name = dg_comms",
+              "firmware/platforms/esp32/drillguard_port.c"
+            ],
+            [
+              "Task dg_acquire",
+              "rtos_task",
+              "period_ms = 0.0; priority = 5; stack_size = 4096; task_name = dg_acquire",
+              "firmware/platforms/esp32/drillguard_port.c"
+            ],
+            [
+              "APP I2C Device",
+              "i2c_device",
+              "address = 0x68; clock_hz = 100000; pin_bindings.scl = 9; pin_bindings.sda = 8; scl_pin = 9; sda_pin = 8",
+              "firmware/configs/app_config.h"
+            ],
+            [
+              "ADC Reader",
+              "adc_reader",
+              "attenuation = 11db; sample_rate_hz = 100.0",
+              "firmware/platforms/esp32/drillguard_port.c"
+            ],
+            [
+              "Timer",
+              "timer_node",
+              "auto_reload = true; period_ms = 1000.0; timer_name = periodic_timer",
+              "firmware/platforms/esp32/drillguard_port.c"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hld",
+      "number": "3",
+      "title": "High-Level Design (HLD)",
+      "blocks": [
+        {
+          "block": "figure",
+          "id": "fig2_hld"
+        },
+        {
+          "block": "subheading",
+          "number": "3.1",
+          "title": "Architectural Layers"
+        },
+        {
+          "block": "table",
+          "columns": [
+            {
+              "header": "Layer",
+              "decision_column": false
+            },
+            {
+              "header": "Source modules",
+              "decision_column": false
+            },
+            {
+              "header": "Runtime and hardware elements",
+              "decision_column": false
+            }
+          ],
+          "rows": [
+            [
+              "Application",
+              "app, main",
+              "Task dg_process, Task dg_comms, Task dg_acquire, Timer"
+            ],
+            [
+              "Platform and drivers",
+              "bsp, osal, platforms/esp32",
+              "CURRENT GPIO (GPIO 1, APP_CURRENT_GPIO), RPM GPIO (GPIO 7, APP_RPM_GPIO), CYCLE GPIO (GPIO 6, APP_CYCLE_GPIO), GREEN GPIO (GPIO 15, APP_GREEN_GPIO), RED GPIO (GPIO 16, APP_RED_GPIO), BUZZER GPIO (GPIO 17, APP_BUZZER_GPIO), APP I2C Device, ADC Reader"
+            ],
+            [
+              "Configuration and support",
+              "configs, utils/helpers, utils/logger",
+              "Boot / app_main"
+            ]
+          ]
+        },
+        {
+          "block": "subheading",
+          "number": "3.2",
+          "title": "Runtime Task Model"
+        },
+        {
+          "block": "table",
+          "columns": [
+            {
+              "header": "Task",
+              "decision_column": false
+            },
+            {
+              "header": "Nominal trigger",
+              "decision_column": false
+            },
+            {
+              "header": "Owns / calls",
+              "decision_column": false
+            },
+            {
+              "header": "Blocking policy",
+              "decision_column": true
+            }
+          ],
+          "rows": [
+            [
+              "dg_process (dg_process_task)",
+              "Event driven; no period established",
+              "snprintf(ack.text), ESP_LOGE(TAG)",
+              "Decision Required — priority and stack size are not established by static analysis"
+            ],
+            [
+              "dg_comms (dg_comms_task)",
+              "Event driven; no period established",
+              "ESP_LOGW(TAG), snprintf(tx)",
+              "Decision Required — priority and stack size are not established by static analysis"
+            ],
+            [
+              "dg_acquire (dg_acquire_task)",
+              "Event driven; no period established",
+              "gpio_get_level(BOARD_CYCLE_GPIO), adc_oneshot_read(adc), adc_cali_raw_to_voltage(calibration), i2c_master_transmit_receive(mpu), i2c_master_probe(bus), ESP_LOGI(TAG)",
+              "Decision Required — priority and stack size are not established by static analysis"
+            ]
+          ]
+        },
+        {
+          "block": "subheading",
+          "number": "3.4",
+          "title": "Build Components"
+        },
+        {
+          "block": "table",
+          "columns": [
+            {
+              "header": "Component",
+              "decision_column": false
+            },
+            {
+              "header": "Path",
+              "decision_column": false
+            },
+            {
+              "header": "Requires",
+              "decision_column": false
+            },
+            {
+              "header": "Source files",
+              "decision_column": false
+            }
+          ],
+          "rows": [
+            [
+              "main",
+              "main/CMakeLists.txt",
+              "esp_driver_gpio, esp_driver_i2c, esp_adc, esp_driver_usb_serial_jtag, esp_timer, esp_wifi, esp_event, nvs_flash, freertos, log",
+              "—"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lld",
+      "number": "4",
+      "title": "Low-Level Design (LLD)",
+      "blocks": [
+        {
+          "block": "figure",
+          "id": "fig3_lld"
+        },
+        {
+          "block": "figure",
+          "id": "fig4_fault_fsm"
+        },
+        {
+          "block": "subheading",
+          "number": "4.1",
+          "title": "Module Contracts"
+        },
+        {
+          "block": "table",
+          "columns": [
+            {
+              "header": "Module",
+              "decision_column": false
+            },
+            {
+              "header": "Kind",
+              "decision_column": false
+            },
+            {
+              "header": "Files",
+              "decision_column": false
+            },
+            {
+              "header": "Depends on",
+              "decision_column": false
+            },
+            {
+              "header": "Trace",
+              "decision_column": false
+            }
+          ],
+          "rows": [
+            [
+              "app",
+              "application",
+              "2",
+              "interfaces",
+              "firmware/app/app.c:3"
+            ],
+            [
+              "bsp",
+              "board",
+              "2",
+              "configs",
+              "firmware/bsp/board.h:4"
+            ],
+            [
+              "configs",
+              "configuration",
+              "4",
+              "—",
+              "configs"
+            ],
+            [
+              "interfaces",
+              "module",
+              "1",
+              "—",
+              "interfaces"
+            ],
+            [
+              "main",
+              "entrypoint",
+              "1",
+              "app",
+              "main/entry.c:2"
+            ],
+            [
+              "modules",
+              "module",
+              "2",
+              "configs",
+              "firmware/modules/drillguard.h:6"
+            ],
+            [
+              "osal",
+              "abstraction",
+              "1",
+              "—",
+              "osal"
+            ],
+            [
+              "platforms/esp32",
+              "platform",
+              "2",
+              "bsp, interfaces, modules, osal",
+              "firmware/platforms/esp32/drillguard_port.c:5"
+            ],
+            [
+              "utils/helpers",
+              "utility",
+              "2",
+              "—",
+              "utils/helpers"
+            ],
+            [
+              "utils/logger",
+              "utility",
+              "2",
+              "—",
+              "utils/logger"
+            ]
+          ]
+        },
+        {
+          "block": "subheading",
+          "number": "4.3",
+          "title": "Failure Handling"
+        },
+        {
+          "block": "table",
+          "columns": [
+            {
+              "header": "Condition",
+              "decision_column": false
+            },
+            {
+              "header": "Handling",
+              "decision_column": false
+            },
+            {
+              "header": "Trace",
+              "decision_column": false
+            }
+          ],
+          "rows": [
+            [
+              "(xQueueReceive(sample_queue, &record, p…",
+              "Branches the cycle of dg_process_task.",
+              "firmware/platforms/esp32/drillguard_port.c:280"
+            ],
+            [
+              "(prior_drops != sample_drops)",
+              "Branches the cycle of dg_process_task.",
+              "firmware/platforms/esp32/drillguard_port.c:281"
+            ],
+            [
+              "(xQueueReceive(command_queue, &command,…",
+              "Branches the cycle of dg_process_task.",
+              "firmware/platforms/esp32/drillguard_port.c:285"
+            ],
+            [
+              "(length < 0 || (size_t)length >= sizeof…",
+              "Branches the cycle of dg_process_task.",
+              "firmware/platforms/esp32/drillguard_port.c:289"
+            ],
+            [
+              "(xQueueOverwrite(snapshot_queue, &snaps…",
+              "Branches the cycle of dg_process_task.",
+              "firmware/platforms/esp32/drillguard_port.c:293"
+            ],
+            [
+              "ESP_LOGE(TAG)",
+              "Error path of dg_process_task.",
+              "firmware/platforms/esp32/drillguard_port.c:293"
+            ],
+            [
+              "(context.result.cycle_event && xQueueSe…",
+              "Branches the cycle of dg_process_task.",
+              "firmware/platforms/esp32/drillguard_port.c:294"
+            ],
+            [
+              "(byte == '\\r')",
+              "Branches the cycle of dg_comms_task.",
+              "firmware/platforms/esp32/drillguard_port.c:348"
+            ],
+            [
+              "(byte == '\\n')",
+              "Branches the cycle of dg_comms_task.",
+              "firmware/platforms/esp32/drillguard_port.c:349"
+            ],
+            [
+              "(!discard_line && command_length > 0U)",
+              "Branches the cycle of dg_comms_task.",
+              "firmware/platforms/esp32/drillguard_port.c:351"
+            ],
+            [
+              "(xQueueSend(command_queue, &command, 0U…",
+              "Branches the cycle of dg_comms_task.",
+              "firmware/platforms/esp32/drillguard_port.c:352"
+            ],
+            [
+              "ESP_LOGW(TAG)",
+              "Error path of dg_comms_task.",
+              "firmware/platforms/esp32/drillguard_port.c:352"
+            ],
+            [
+              "(discard_line)",
+              "Branches the cycle of dg_comms_task.",
+              "firmware/platforms/esp32/drillguard_port.c:353"
+            ],
+            [
+              "ESP_LOGW(TAG)",
+              "Error path of dg_comms_task.",
+              "firmware/platforms/esp32/drillguard_port.c:353"
+            ],
+            [
+              "((unsigned char)byte < 32U || (unsigned…",
+              "Branches the cycle of dg_comms_task.",
+              "firmware/platforms/esp32/drillguard_port.c:355"
+            ],
+            [
+              "(!discard_line)",
+              "Branches the cycle of dg_comms_task.",
+              "firmware/platforms/esp32/drillguard_port.c:357"
+            ],
+            [
+              "(pending == 0U)",
+              "Branches the cycle of dg_comms_task.",
+              "firmware/platforms/esp32/drillguard_port.c:359"
+            ],
+            [
+              "(xQueueReceive(ack_queue, &ack, 0U) == …",
+              "Branches the cycle of dg_comms_task.",
+              "firmware/platforms/esp32/drillguard_port.c:362"
+            ],
+            [
+              "(xQueueReceive(event_queue, &snapshot, …",
+              "Branches the cycle of dg_comms_task.",
+              "firmware/platforms/esp32/drillguard_port.c:365"
+            ],
+            [
+              "((uint32_t)(now_ms - last_telemetry) >=…",
+              "Branches the cycle of dg_comms_task.",
+              "firmware/platforms/esp32/drillguard_port.c:367"
+            ],
+            [
+              "(pending > 0U)",
+              "Branches the cycle of dg_comms_task.",
+              "firmware/platforms/esp32/drillguard_port.c:373"
+            ],
+            [
+              "(written > 0)",
+              "Branches the cycle of dg_comms_task.",
+              "firmware/platforms/esp32/drillguard_port.c:375"
+            ],
+            [
+              "(sent == pending)",
+              "Branches the cycle of dg_comms_task.",
+              "firmware/platforms/esp32/drillguard_port.c:376"
+            ],
+            [
+              "(!sample->timing_valid)",
+              "Branches the cycle of dg_acquire_task.",
+              "firmware/platforms/esp32/drillguard_port.c:225"
+            ],
+            [
+              "(mpu_ready)",
+              "Branches the cycle of dg_acquire_task.",
+              "firmware/platforms/esp32/drillguard_port.c:233"
+            ],
+            [
+              "(sample->mpu_valid)",
+              "Branches the cycle of dg_acquire_task.",
+              "firmware/platforms/esp32/drillguard_port.c:237"
+            ],
+            [
+              "(xQueueSend(sample_queue, &record, 0U) …",
+              "Branches the cycle of dg_acquire_task.",
+              "firmware/platforms/esp32/drillguard_port.c:245"
+            ],
+            [
+              "(xQueuePeek(snapshot_queue, &snapshot, …",
+              "Branches the cycle of dg_acquire_task.",
+              "firmware/platforms/esp32/drillguard_port.c:246"
+            ],
+            [
+              "(sensor_fault || !sample->timing_valid …",
+              "Branches the cycle of dg_acquire_task.",
+              "firmware/platforms/esp32/drillguard_port.c:251"
+            ],
+            [
+              "((uint64_t)esp_timer_get_time() - now_u…",
+              "Branches the cycle of dg_acquire_task.",
+              "firmware/platforms/esp32/drillguard_port.c:256"
+            ],
+            [
+              "(!mpu_ready || !oled_ready)",
+              "Branches the cycle of dg_acquire_task.",
+              "firmware/platforms/esp32/drillguard_port.c:257"
+            ],
+            [
+              "(++display_divider >= 4U)",
+              "Branches the cycle of dg_acquire_task.",
+              "firmware/platforms/esp32/drillguard_port.c:258"
+            ],
+            [
+              "(!mpu_ready && scan_address <= DG_SCAN_…",
+              "Branches the cycle of dg_acquire_task.",
+              "firmware/platforms/esp32/drillguard_port.c:261"
+            ],
+            [
+              "(error == ESP_OK)",
+              "Branches the cycle of dg_acquire_task.",
+              "firmware/platforms/esp32/drillguard_port.c:264"
+            ],
+            [
+              "(scan_address > DG_SCAN_LAST)",
+              "Branches the cycle of dg_acquire_task.",
+              "firmware/platforms/esp32/drillguard_port.c:266"
+            ]
+          ]
+        },
+        {
+          "block": "subheading",
+          "number": "4.4",
+          "title": "Include Dependencies"
+        },
+        {
+          "block": "table",
+          "columns": [
+            {
+              "header": "From",
+              "decision_column": false
+            },
+            {
+              "header": "To",
+              "decision_column": false
+            },
+            {
+              "header": "Via",
+              "decision_column": false
+            },
+            {
+              "header": "Symbol",
+              "decision_column": false
+            },
+            {
+              "header": "Trace",
+              "decision_column": false
+            }
+          ],
+          "rows": [
+            [
+              "app",
+              "interfaces",
+              "include",
+              "drillguard_port.h",
+              "firmware/app/app.c:3"
+            ],
+            [
+              "bsp",
+              "configs",
+              "include",
+              "app_config.h",
+              "firmware/bsp/board.h:4"
+            ],
+            [
+              "main",
+              "app",
+              "include",
+              "app.h",
+              "main/entry.c:2"
+            ],
+            [
+              "modules",
+              "configs",
+              "include",
+              "app_config.h",
+              "firmware/modules/drillguard.h:6"
+            ],
+            [
+              "platforms/esp32",
+              "bsp",
+              "include",
+              "board.h",
+              "firmware/platforms/esp32/drillguard_port.c:5"
+            ],
+            [
+              "platforms/esp32",
+              "interfaces",
+              "include",
+              "drillguard_port.h",
+              "firmware/platforms/esp32/drillguard_port.c:3"
+            ],
+            [
+              "platforms/esp32",
+              "modules",
+              "include",
+              "drillguard.h",
+              "firmware/platforms/esp32/drillguard_port.c:4"
+            ],
+            [
+              "platforms/esp32",
+              "osal",
+              "include",
+              "osal.h",
+              "firmware/platforms/esp32/osal_freertos.c:1"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sequences",
+      "number": "5",
+      "title": "Sequence Diagrams",
+      "blocks": [
+        {
+          "block": "figure",
+          "id": "fig5_startup"
+        },
+        {
+          "block": "figure",
+          "id": "fig6_steady_state"
+        },
+        {
+          "block": "figure",
+          "id": "fig7_fault_sequence"
+        },
+        {
+          "block": "figure",
+          "id": "fig8_config_sequence"
+        },
+        {
+          "block": "figure",
+          "id": "fig9_update_sequence"
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "number": "6",
+      "title": "Security and Update Design",
+      "blocks": [
+        {
+          "block": "subheading",
+          "number": "6.1",
+          "title": "Security and Update Surface"
+        },
+        {
+          "block": "table",
+          "columns": [
+            {
+              "header": "Surface",
+              "decision_column": false
+            },
+            {
+              "header": "Found in the analysed project",
+              "decision_column": false
+            },
+            {
+              "header": "Consequence for this design",
+              "decision_column": false
+            }
+          ],
+          "rows": [
+            [
+              "Update slot",
+              "No OTA partition among the 0 declared",
+              "The image can only be replaced over the wire by re-flashing."
+            ],
+            [
+              "Update service",
+              "No OTA or update element in the topology",
+              "Figure 9 is not drawn; there is no update flow to verify."
+            ],
+            [
+              "Secure boot and flash encryption",
+              "Not visible to static source analysis",
+              "Confirm against the build configuration; this document cannot establish either."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "timing_budget",
+      "number": "7",
+      "title": "Timing and Resource Budget",
+      "blocks": [
+        {
+          "block": "table",
+          "columns": [
+            {
+              "header": "Budget item",
+              "decision_column": false
+            },
+            {
+              "header": "Requirement / baseline",
+              "decision_column": false
+            },
+            {
+              "header": "Design status",
+              "decision_column": true
+            },
+            {
+              "header": "Closure evidence",
+              "decision_column": false
+            }
+          ],
+          "rows": [
+            [
+              "Task priorities and stack sizes",
+              "Not established by static analysis",
+              "Decision Required",
+              "Scheduler configuration review plus stack high-water measurement."
+            ],
+            [
+              "Flash, RAM and CPU headroom",
+              "Not established by static analysis",
+              "Decision Required",
+              "Map file plus runtime resource measurement."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision_register",
+      "number": "8",
+      "title": "Design Decision Register",
+      "blocks": [
+        {
+          "block": "note",
+          "text": "The analyser recorded no unresolved parameter at this revision, so there is no open decision to register here. Every parameter group in section 2.2 resolved to a baseline, and the items section 7 marks as requiring a decision are measurements rather than design choices."
+        }
+      ]
+    },
+    {
+      "id": "traceability",
+      "number": "9",
+      "title": "Requirement-to-Design Traceability",
+      "blocks": [
+        {
+          "block": "note",
+          "text": "This project has neither a frozen specification nor a linked requirements workbook, so no requirement can be traced to a design element here. Freeze a specification from the Req. panel, or link a workbook from the project picker, to populate this section."
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "number": "10",
+      "title": "References",
+      "blocks": [
+        {
+          "block": "table",
+          "columns": [
+            {
+              "header": "Reference",
+              "decision_column": false
+            },
+            {
+              "header": "Purpose",
+              "decision_column": false
+            }
+          ],
+          "rows": [
+            [
+              "Board record glyph-s3",
+              "Connector, pin and peripheral routing reference."
+            ],
+            [
+              "esp32s3 device documentation",
+              "Peripheral capability and electrical reference."
+            ],
+            [
+              "Project sources at revision 84e7c69141c83e31034ec224afe88a9a",
+              "The implementation this document describes."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "summary",
+      "number": "11",
+      "title": "Consolidated Design Summary",
+      "blocks": [
+        {
+          "block": "subheading",
+          "number": "11.1",
+          "title": "The Design at a Glance"
+        },
+        {
+          "block": "table",
+          "columns": [
+            {
+              "header": "Aspect",
+              "decision_column": false
+            },
+            {
+              "header": "As built at this revision",
+              "decision_column": false
+            }
+          ],
+          "rows": [
+            [
+              "Target",
+              "esp32s3 on board glyph-s3"
+            ],
+            [
+              "Analysed sources",
+              "24 file(s) across 10 module(s) and 1 build component(s)"
+            ],
+            [
+              "Topology",
+              "13 element(s) and 12 connection(s), of which 12 are evidenced in source"
+            ],
+            [
+              "Peripherals",
+              "APP I2C Device, ADC Reader, BUZZER GPIO (GPIO 17, APP_BUZZER_GPIO), CURRENT GPIO (GPIO 1, APP_CURRENT_GPIO), CYCLE GPIO (GPIO 6, APP_CYCLE_GPIO), GREEN GPIO (GPIO 15, APP_GREEN_GPIO), RED GPIO (GPIO 16, APP_RED_GPIO), RPM GPIO (GPIO 7, APP_RPM_GPIO) over i2c"
+            ],
+            [
+              "Runtime",
+              "dg_acquire_task (aperiodic); dg_comms_task (aperiodic); dg_process_task (aperiodic)"
+            ],
+            [
+              "Network",
+              "No network transport is configured"
+            ],
+            [
+              "Storage",
+              "No partition table was read"
+            ],
+            [
+              "Figures",
+              "7 of 9 drawn; the remaining 2 state why they are not"
+            ],
+            [
+              "Open design decisions",
+              "None recorded; every parameter group in §2.2 resolved"
+            ],
+            [
+              "Requirement traceability",
+              "No frozen specification or workbook, so nothing is traced"
+            ],
+            [
+              "Diagram review",
+              "Not yet marked reviewed; the figures describe the project as analysed"
+            ],
+            [
+              "Analysis provenance",
+              "pir_maker-static-0.15.1 in hybrid_refine mode with model local_openai_proxy/gpt-6-luna; validation reports 0 error(s) and 0 warning(s)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "appendix",
+      "number": "12",
+      "title": "Appendix A — Term, API and Symbol Index",
+      "blocks": [
+        {
+          "block": "note",
+          "text": "Every term below is a name the body of this document uses, resolved against the 192 name(s) indexed from the 24 analysed source file(s). 38 term(s) are listed; 125 name-like token(s) in the document resolved to no recorded location and are omitted rather than listed without one."
+        },
+        {
+          "block": "table",
+          "columns": [
+            {
+              "header": "Term",
+              "decision_column": false
+            },
+            {
+              "header": "Kind",
+              "decision_column": false
+            },
+            {
+              "header": "Defined or referenced at",
+              "decision_column": false
+            },
+            {
+              "header": "Where it appears in this document",
+              "decision_column": false
+            }
+          ],
+          "rows": [
+            [
+              "APP_BUZZER_GPIO",
+              "macro",
+              "firmware/configs/app_config.h:15",
+              "§2, §3, §11; figure 1, 5"
+            ],
+            [
+              "APP_CURRENT_GPIO",
+              "macro",
+              "firmware/configs/app_config.h:10",
+              "§2, §3, §11; figure 1, 5"
+            ],
+            [
+              "APP_CYCLE_GPIO",
+              "macro",
+              "firmware/configs/app_config.h:12",
+              "§2, §3, §11; figure 1, 5"
+            ],
+            [
+              "APP_GREEN_GPIO",
+              "macro",
+              "firmware/configs/app_config.h:13",
+              "§2, §3, §11; figure 1, 5"
+            ],
+            [
+              "APP_RED_GPIO",
+              "macro",
+              "firmware/configs/app_config.h:14",
+              "§2, §3, §11; figure 1, 5"
+            ],
+            [
+              "APP_RPM_GPIO",
+              "macro",
+              "firmware/configs/app_config.h:11",
+              "§2, §3, §11; figure 1, 5"
+            ],
+            [
+              "APP_SAMPLE_US",
+              "macro",
+              "firmware/configs/app_config.h:17",
+              "figure 6"
+            ],
+            [
+              "BOARD_CYCLE_GPIO",
+              "macro",
+              "firmware/bsp/board.h:9",
+              "§3"
+            ],
+            [
+              "DG_SCAN_LAST",
+              "macro",
+              "firmware/platforms/esp32/drillguard_port.c:33",
+              "§4"
+            ],
+            [
+              "ESP_LOGE",
+              "external API",
+              "firmware/platforms/esp32/drillguard_port.c:74",
+              "§3, §4; figure 4"
+            ],
+            [
+              "ESP_LOGI",
+              "external API",
+              "firmware/platforms/esp32/drillguard_port.c:153",
+              "§3"
+            ],
+            [
+              "ESP_LOGW",
+              "external API",
+              "firmware/platforms/esp32/drillguard_port.c:141",
+              "§3, §4"
+            ],
+            [
+              "adc_cali_raw_to_voltage",
+              "external API",
+              "firmware/platforms/esp32/drillguard_port.c:231",
+              "§3"
+            ],
+            [
+              "adc_oneshot_read",
+              "external API",
+              "firmware/platforms/esp32/drillguard_port.c:230",
+              "§3; figure 2"
+            ],
+            [
+              "app_main",
+              "function",
+              "main/entry.c:4",
+              "§2, §3; figure 1, 2, 5, 6"
+            ],
+            [
+              "app_start",
+              "function",
+              "firmware/app/app.c:4",
+              "figure 2, 6"
+            ],
+            [
+              "dg_acquire_task",
+              "function",
+              "firmware/platforms/esp32/drillguard_port.c:207",
+              "§2, §3, §4, §11; figure 2, 5"
+            ],
+            [
+              "dg_command",
+              "function",
+              "firmware/modules/drillguard.c:202",
+              "figure 4"
+            ],
+            [
+              "dg_comms_task",
+              "function",
+              "firmware/platforms/esp32/drillguard_port.c:334",
+              "§2, §3, §4, §11; figure 2, 5"
+            ],
+            [
+              "dg_feed",
+              "function",
+              "firmware/modules/drillguard.c:135",
+              "figure 2, 4, 6"
+            ],
+            [
+              "dg_init",
+              "function",
+              "firmware/modules/drillguard.c:23",
+              "figure 4"
+            ],
+            [
+              "dg_process_task",
+              "function",
+              "firmware/platforms/esp32/drillguard_port.c:272",
+              "§2, §3, §4, §11; figure 2, 4, 5"
+            ],
+            [
+              "dg_rpm_interrupt",
+              "function",
+              "firmware/platforms/esp32/drillguard_port.c:88",
+              "figure 2"
+            ],
+            [
+              "drillguard_port_start",
+              "function",
+              "firmware/platforms/esp32/drillguard_port.c:434",
+              "figure 2, 6"
+            ],
+            [
+              "esp_timer_get_time",
+              "external API",
+              "firmware/platforms/esp32/drillguard_port.c:91",
+              "§4"
+            ],
+            [
+              "gpio_get_level",
+              "external API",
+              "firmware/platforms/esp32/drillguard_port.c:228",
+              "§3; figure 2"
+            ],
+            [
+              "gpio_set_level",
+              "external API",
+              "firmware/platforms/esp32/drillguard_port.c:73",
+              "figure 2"
+            ],
+            [
+              "i2c_master_probe",
+              "external API",
+              "firmware/platforms/esp32/drillguard_port.c:157",
+              "§3"
+            ],
+            [
+              "i2c_master_transmit",
+              "external API",
+              "firmware/platforms/esp32/drillguard_port.c:128",
+              "figure 2"
+            ],
+            [
+              "i2c_master_transmit_receive",
+              "external API",
+              "firmware/platforms/esp32/drillguard_port.c:140",
+              "§3; figure 2"
+            ],
+            [
+              "mpu_ready",
+              "variable",
+              "firmware/platforms/esp32/drillguard_port.c:63",
+              "§4"
+            ],
+            [
+              "sample_drops",
+              "variable",
+              "firmware/platforms/esp32/drillguard_port.c:61",
+              "§4; figure 4"
+            ],
+            [
+              "sample_queue",
+              "variable",
+              "firmware/platforms/esp32/drillguard_port.c:49",
+              "§4; figure 2, 4"
+            ],
+            [
+              "xQueueOverwrite",
+              "external API",
+              "firmware/platforms/esp32/drillguard_port.c:293",
+              "§4; figure 4"
+            ],
+            [
+              "xQueuePeek",
+              "external API",
+              "firmware/platforms/esp32/drillguard_port.c:246",
+              "§4"
+            ],
+            [
+              "xQueueReceive",
+              "external API",
+              "firmware/platforms/esp32/drillguard_port.c:280",
+              "§4; figure 4"
+            ],
+            [
+              "xQueueSend",
+              "external API",
+              "firmware/platforms/esp32/drillguard_port.c:245",
+              "§4"
+            ],
+            [
+              "xTaskCreate",
+              "external API",
+              "firmware/platforms/esp32/drillguard_port.c:448",
+              "figure 2"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1_wiring",
+      "number": 1,
+      "caption": "Wiring and external connectivity topology.",
+      "kind": "wiring",
+      "tier": "conditional",
+      "mermaid": "flowchart LR\n    boot([\"Boot / app_main\"])\n    current_gpio[\"CURRENT GPIO #40;GPIO 1, APP_CURRENT_GPIO#41;<br/>pin=1\"]\n    rpm_gpio[\"RPM GPIO #40;GPIO 7, APP_RPM_GPIO#41;<br/>pin=7\"]\n    cycle_gpio[\"CYCLE GPIO #40;GPIO 6, APP_CYCLE_GPIO#41;<br/>pin=6\"]\n    green_gpio[\"GREEN GPIO #40;GPIO 15, APP_GREEN_GPIO#41;<br/>pin=15\"]\n    red_gpio[\"RED GPIO #40;GPIO 16, APP_RED_GPIO#41;<br/>pin=16\"]\n    buzzer_gpio[\"BUZZER GPIO #40;GPIO 17, APP_BUZZER_GPIO#41;<br/>pin=17\"]\n    dg_process(\"Task dg_process\")\n    dg_comms(\"Task dg_comms\")\n    dg_acquire(\"Task dg_acquire\")\n    i2c[\"APP I2C Device<br/>scl=9 sda=8\"]\n    adc_reader[\"ADC Reader\"]\n    timer_node[\"Timer\"]\n    boot -->|spawns| dg_process\n    boot -->|spawns| dg_comms\n    boot -->|spawns| dg_acquire\n    dg_acquire -->|reads| cycle_gpio\n    boot -->|initializes| i2c\n    boot -->|initializes| adc_reader\n    boot -->|initializes| timer_node\n    boot --> green_gpio\n    boot --> red_gpio\n    boot --> buzzer_gpio\n    dg_acquire -->|reads| current_gpio\n    dg_acquire -->|reads| rpm_gpio"
+    },
+    {
+      "id": "fig2_hld",
+      "number": 2,
+      "caption": "High-level layered firmware architecture and dependency direction.",
+      "kind": "hld",
+      "tier": "always_drawn",
+      "mermaid": "flowchart TD\n  subgraph Startup[\"Startup\"]\n    entry[\"ESP-IDF entry<br/>main/entry.c: app_main\"]\n    app[\"Application start<br/>firmware/app/app.c: app_start\"]\n    port[\"ESP32-S3 runtime setup<br/>firmware/platforms/esp32/drillguard_port.c: drillguard_p…\"]\n    entry -->|app_start| app\n    app -->|drillguard_port_start| port\n  end\n\n  subgraph Runtime[\"DrillGuard runtime\"]\n    acquire[\"Sensor acquisition task<br/>dg_acquire_task\"]\n    process[\"Sample processing task<br/>dg_process_task\"]\n    comms[\"USB communications task<br/>dg_comms_task\"]\n    analysis[\"Vibration and machine-state analysis<br/>firmware/modules/drillguard.c: dg_feed\"]\n    port -->|xTaskCreate| acquire\n    port -->|xTaskCreate| process\n    port -->|xTaskCreate| comms\n    acquire -->|sample_queue| process\n    process -->|dg_feed| analysis\n    process -->|snapshot_queue| acquire\n    process -->|snapshot_queue| comms\n  end\n\n  subgraph Sensors[\"Acquisition inputs\"]\n    i2c[\"I2C bus<br/>SDA GPIO 8, SCL GPIO 9\"]\n    mpu[\"Accelerometer<br/>MPU address 0x68\"]\n    adc[\"Current sensor ADC input<br/>ADC channel 0, GPIO 1\"]\n    cycle[\"Cycle sensor input<br/>GPIO 6\"]\n    rpm[\"RPM pulse input<br/>GPIO 7\"]\n    rpm_isr[\"RPM edge capture<br/>dg_rpm_interrupt\"]\n    i2c -->|i2c_master_transmit_receive| mpu\n    mpu -->|acceleration samples| acquire\n    adc -->|adc_oneshot_read| acquire\n    cycle -->|gpio_get_level| acquire\n    rpm -->|falling-edge interrupt| rpm_isr\n    rpm_isr -->|captured pulse period| acquire\n  end\n\n  subgraph LocalOutputs[\"Local indication\"]\n    green[\"Green status LED<br/>GPIO 15\"]\n    red[\"Red alarm LED<br/>GPIO 16\"]\n    buzzer[\"Buzzer driver<br/>GPIO 17\"]\n    acquire -->|gpio_set_level| green\n    acquire -->|gpio_set_level| red\n    acquire -->|gpio_set_level| buzzer\n  end\n\n  subgraph Display[\"Display\"]\n    oled[\"OLED display<br/>I2C address 0x3C or 0x3D\"]\n    acquire -->|i2c_master_transmit| i2c\n    i2c -->|I2C transactions| oled\n  end\n\n  subgraph HostLink[\"Host link\"]\n    usb[\"USB Serial/JTAG<br/>ESP-IDF USB Serial/JTAG\"]\n    comms -->|USB command and telemetry I/O| usb\n  end"
+    },
+    {
+      "id": "fig3_lld",
+      "number": 3,
+      "caption": "Low-level module contracts and runtime control flow.",
+      "kind": "lld",
+      "tier": "always_drawn",
+      "mermaid": "flowchart TD\n  subgraph AcquireTask[\"dg_acquire task\"]\n    a_wait[\"Wait for sample-timer notification<br/>firmware/platforms/esp32/drillguard_port.c: …\"]\n    a_read[\"Read RPM, cycle input, ADC, and MPU sample<br/>firmware/platforms/esp32/drillguard_…\"]\n    a_queue[\"Queue sample for processing<br/>firmware/platforms/esp32/drillguard_port.c: dg_acqu…\"]\n    a_snapshot[\"Read latest result and check safety conditions<br/>firmware/platforms/esp32/drillgu…\"]\n    a_valid{\"Is the sample and latest result safe? — firmware/platforms/esp32/drillguard_por…\"}\n    a_alert[\"Drive LEDs and buzzer from selected state<br/>firmware/platforms/esp32/drillguard_p…\"]\n    a_recover[\"Advance sensor or OLED recovery, or display update<br/>firmware/platforms/esp32/dri…\"]\n    a_wait --> a_read\n    a_read --> a_queue\n    a_queue --> a_snapshot\n    a_snapshot --> a_valid\n    a_valid -->|yes| a_alert\n    a_valid -->|no, use abnormal alarm state| a_alert\n    a_alert --> a_recover\n    a_recover -->|next 5 ms timer notification| a_wait\n  end\n\n  subgraph ProcessTask[\"dg_process task\"]\n    p_receive[\"Receive queued acquisition record<br/>firmware/platforms/esp32/drillguard_port.c: d…\"]\n    p_feed[\"Update calibration, features, cycles, and state<br/>firmware/modules/drillguard.c: …\"]\n    p_ready{\"Is a result or event ready to publish? — firmware/platforms/esp32/drillguard_po…\"}\n    p_snapshot[\"Publish result snapshot<br/>firmware/platforms/esp32/drillguard_port.c: dg_process_…\"]\n    p_receive --> p_feed\n    p_feed --> p_ready\n    p_ready -->|yes| p_snapshot\n    p_ready -->|no| p_receive\n    p_snapshot --> p_receive\n  end\n\n  subgraph CommsTask[\"dg_comms task\"]\n    c_wait[\"Service USB communications<br/>firmware/platforms/esp32/drillguard_port.c: dg_comms…\"]\n    c_command{\"Was a USB command received? — firmware/platforms/esp32/drillguard_port.c: dg_co…\"}\n    c_apply[\"Apply command to processing context<br/>firmware/platforms/esp32/drillguard_port.c:…\"]\n    c_reply[\"Send command acknowledgment or telemetry over USB<br/>firmware/platforms/esp32/dril…\"]\n    c_wait --> c_command\n    c_command -->|yes| c_apply\n    c_apply --> c_reply\n    c_command -->|no| c_reply\n    c_reply --> c_wait\n  end"
+    },
+    {
+      "id": "fig4_fault_fsm",
+      "number": 4,
+      "caption": "Peripheral service state machine for initialisation, fault containment and controlled recovery.",
+      "kind": "state_machine",
+      "tier": "conditional",
+      "mermaid": "flowchart LR\n    state_entry((\"dg_process_task entry<br/>start of cycle\"))\n    state_f1(\"Task dg_process_task<br/>firmware/platforms/esp32/drillguard_port.c:273\")\n    state_f2(\"dg_init#40;&context#41;<br/>firmware/platforms/esp32/drillguard_port.c:276\")\n    state_f3(\"Loop forever<br/>firmware/platforms/esp32/drillguard_port.c:278\")\n    state_f4{\"#40;xQueueReceive#40;sample_queue, &re… — firmware/platforms/esp32/drillguard_port.c:280\"}\n    state_f5{\"#40;prior_drops != sample_drops#41; — firmware/platforms/esp32/drillguard_port.c:281\"}\n    state_f6(\"dg_feed#40;&context#41;<br/>firmware/platforms/esp32/drillguard_port.c:282\")\n    state_f7{\"#40;xQueueReceive#40;command_queue, &c… — firmware/platforms/esp32/drillguard_port.c:285\"}\n    state_f8(\"dg_command#40;&context#41;<br/>firmware/platforms/esp32/drillguard_port.c:286\")\n    state_f9(\"snprintf#40;ack.text#41;<br/>firmware/platforms/esp32/drillguard_port.c:288\")\n    state_f10{\"#40;length #lt; 0 #124;#124; #40;size_t#41;length #gt;=… — firmware/platforms/esp32/drillguard_port.c:289\"}\n    state_f11{\"#40;xQueueOverwrite#40;snapshot_queue,… — firmware/platforms/esp32/drillguard_port.c:293\"}\n    state_f12((\"ESP_LOGE#40;TAG#41;<br/>firmware/platforms/esp32/drillguard_port.c:293\"))\n    state_f13{\"#40;context.result.cycle_event && x… — firmware/platforms/esp32/drillguard_port.c:294\"}\n    state_entry --> state_f1\n    state_f1 --> state_f2\n    state_f2 --> state_f3\n    state_f3 --> state_f4\n    state_f4 -->|yes| state_f5\n    state_f5 --> state_f6\n    state_f6 --> state_f7\n    state_f7 -->|yes| state_f8\n    state_f8 --> state_f9\n    state_f9 --> state_f10\n    state_f10 --> state_f11\n    state_f11 -->|yes| state_f12\n    state_f12 --> state_f13\n    state_f13 -.->|next cycle| state_entry"
+    },
+    {
+      "id": "fig5_startup",
+      "number": 5,
+      "caption": "Startup and initialisation sequence.",
+      "kind": {
+        "sequence": "startup"
+      },
+      "tier": "always_drawn",
+      "mermaid": "sequenceDiagram\n    autonumber\n    participant boot as Boot / app_main\n    participant i2c as APP I2C Device\n    participant adc_reader as ADC Reader\n    participant buzzer_gpio as BUZZER GPIO (GPIO 17, APP_BUZZER_GPIO)\n    participant current_gpio as CURRENT GPIO (GPIO 1, APP_CURRENT_GPIO)\n    participant cycle_gpio as CYCLE GPIO (GPIO 6, APP_CYCLE_GPIO)\n    participant green_gpio as GREEN GPIO (GPIO 15, APP_GREEN_GPIO)\n    participant red_gpio as RED GPIO (GPIO 16, APP_RED_GPIO)\n    participant rpm_gpio as RPM GPIO (GPIO 7, APP_RPM_GPIO)\n    participant dg_acquire\n    participant dg_comms\n    participant dg_process\n    boot->>i2c: configure scl=9 sda=8\n    i2c-->boot: ready or error\n    boot->>adc_reader: configure adc_reader\n    adc_reader-->boot: ready or error\n    boot->>buzzer_gpio: configure pin=17\n    buzzer_gpio-->boot: ready or error\n    boot->>current_gpio: configure pin=1\n    current_gpio-->boot: ready or error\n    boot->>cycle_gpio: configure pin=6\n    cycle_gpio-->boot: ready or error\n    boot->>green_gpio: configure pin=15\n    green_gpio-->boot: ready or error\n    boot->>red_gpio: configure pin=16\n    red_gpio-->boot: ready or error\n    boot->>rpm_gpio: configure pin=7\n    rpm_gpio-->boot: ready or error\n    boot->>dg_acquire: start dg_acquire_task\n    boot->>dg_comms: start dg_comms_task\n    boot->>dg_process: start dg_process_task"
+    },
+    {
+      "id": "fig6_steady_state",
+      "number": 6,
+      "caption": "Normal acquisition, processing and output sequence.",
+      "kind": {
+        "sequence": "steady_state"
+      },
+      "tier": "always_drawn",
+      "mermaid": "sequenceDiagram\n  participant Boot as app_main and app_start\n  participant Port as DrillGuard ESP32 runtime\n  participant Timer as Sample timer\n  participant Acquire as dg_acquire task\n  participant Sensors as ADC, GPIO, and MPU\n  participant RPM as RPM edge capture\n  participant Process as dg_process task\n  participant Analysis as dg_feed analysis\n  participant Indication as LEDs and buzzer\n  participant OLED as I2C OLED\n  participant Comms as dg_comms task\n  participant USB as USB Serial/JTAG\n\n  Boot->>Port: Start runtime with drillguard_port_start\n  Port->>Acquire: Create acquisition task\n  Port->>Process: Create processing task\n  Port->>Comms: Create communications task\n  loop Sample timer notifications at APP_SAMPLE_US 5000\n    Timer->>Acquire: Notify acquisition task\n    RPM-->>Acquire: Provide captured pulse period\n    Acquire->>Sensors: Read ADC channel 0 and cycle GPIO 6\n    Acquire->>Sensors: Read MPU acceleration over I2C GPIO 8 and 9\n    Acquire->>Process: Queue timestamped sample\n    Process->>Analysis: Call dg_feed with sample\n    Analysis-->>Process: Update calibration, features, and machine state\n    Process-->>Acquire: Publish latest result snapshot\n    Acquire->>Acquire: Check sample validity, freshness, and current limit\n    alt Safety condition fails or result is stale\n      Acquire->>Indication: Assert abnormal alarm outputs\n    else Sample and result pass checks\n      Acquire->>Indication: Drive outputs from result state\n    end\n    opt OLED ready for update\n      Acquire->>OLED: Send display position or frame chunk over I2C\n    end\n    opt USB command or telemetry work\n      Comms->>USB: Read command and write acknowledgment or telemetry\n    end\n  end"
+    },
+    {
+      "id": "fig7_fault_sequence",
+      "number": 7,
+      "caption": "Fault detection and controlled recovery sequence.",
+      "kind": {
+        "sequence": "fault"
+      },
+      "tier": "conditional",
+      "absent_reason": "Not drawn — a fault recovery sequence needs both a task flow with an error path and a diagnostics or logging sink to report it to. This project does not have both."
+    },
+    {
+      "id": "fig8_config_sequence",
+      "number": 8,
+      "caption": "Validated and atomic configuration update sequence.",
+      "kind": {
+        "sequence": "config"
+      },
+      "tier": "conditional",
+      "mermaid": "sequenceDiagram\n    autonumber\n    actor client as Operator\n    participant config_service as configs\n    participant consumers as Configured consumers\n    client->>config_service: proposed configuration set\n    alt every value within bounds\n        config_service->>consumers: apply as one coherent set\n        config_service-->client: accepted\n    else any value invalid\n        config_service-->client: rejected#59; previous configuration kept\n    end"
+    },
+    {
+      "id": "fig9_update_sequence",
+      "number": 9,
+      "caption": "Secure firmware download, verification, staging and activation sequence.",
+      "kind": {
+        "sequence": "update"
+      },
+      "tier": "conditional",
+      "absent_reason": "Not drawn — no firmware update surface was found: no OTA or update node, and no OTA partition."
+    }
+  ]
+}

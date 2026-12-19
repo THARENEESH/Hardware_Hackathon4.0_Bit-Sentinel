@@ -1,0 +1,10 @@
+{
+  "schema_version": "3.0.0",
+  "view": "sequence",
+  "revision": "84e7c69141c83e31034ec224afe88a9a",
+  "graph_version": 3,
+  "generated_at_ms": 1797568266020,
+  "mermaid": "sequenceDiagram\n  participant Boot as app_main and app_start\n  participant Port as DrillGuard ESP32 runtime\n  participant Timer as Sample timer\n  participant Acquire as dg_acquire task\n  participant Sensors as ADC, GPIO, and MPU\n  participant RPM as RPM edge capture\n  participant Process as dg_process task\n  participant Analysis as dg_feed analysis\n  participant Indication as LEDs and buzzer\n  participant OLED as I2C OLED\n  participant Comms as dg_comms task\n  participant USB as USB Serial/JTAG\n\n  Boot->>Port: Start runtime with drillguard_port_start\n  Port->>Acquire: Create acquisition task\n  Port->>Process: Create processing task\n  Port->>Comms: Create communications task\n  loop Sample timer notifications at APP_SAMPLE_US 5000\n    Timer->>Acquire: Notify acquisition task\n    RPM-->>Acquire: Provide captured pulse period\n    Acquire->>Sensors: Read ADC channel 0 and cycle GPIO 6\n    Acquire->>Sensors: Read MPU acceleration over I2C GPIO 8 and 9\n    Acquire->>Process: Queue timestamped sample\n    Process->>Analysis: Call dg_feed with sample\n    Analysis-->>Process: Update calibration, features, and machine state\n    Process-->>Acquire: Publish latest result snapshot\n    Acquire->>Acquire: Check sample validity, freshness, and current limit\n    alt Safety condition fails or result is stale\n      Acquire->>Indication: Assert abnormal alarm outputs\n    else Sample and result pass checks\n      Acquire->>Indication: Drive outputs from result state\n    end\n    opt OLED ready for update\n      Acquire->>OLED: Send display position or frame chunk over I2C\n    end\n    opt USB command or telemetry work\n      Comms->>USB: Read command and write acknowledgment or telemetry\n    end\n  end",
+  "title": "Sequence Diagram",
+  "authored_by_model": true
+}

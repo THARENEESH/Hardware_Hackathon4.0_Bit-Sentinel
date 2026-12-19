@@ -1,0 +1,26 @@
+flowchart LR
+    boot(["Boot / app_main"])
+    current_gpio["CURRENT GPIO #40;GPIO 1, APP_CURRENT_GPIO#41;<br/>pin=1"]
+    rpm_gpio["RPM GPIO #40;GPIO 7, APP_RPM_GPIO#41;<br/>pin=7"]
+    cycle_gpio["CYCLE GPIO #40;GPIO 6, APP_CYCLE_GPIO#41;<br/>pin=6"]
+    green_gpio["GREEN GPIO #40;GPIO 15, APP_GREEN_GPIO#41;<br/>pin=15"]
+    red_gpio["RED GPIO #40;GPIO 16, APP_RED_GPIO#41;<br/>pin=16"]
+    buzzer_gpio["BUZZER GPIO #40;GPIO 17, APP_BUZZER_GPIO#41;<br/>pin=17"]
+    dg_process("Task dg_process")
+    dg_comms("Task dg_comms")
+    dg_acquire("Task dg_acquire")
+    i2c["APP I2C Device<br/>scl=9 sda=8"]
+    adc_reader["ADC Reader"]
+    timer_node["Timer"]
+    boot -->|spawns| dg_process
+    boot -->|spawns| dg_comms
+    boot -->|spawns| dg_acquire
+    dg_acquire -->|reads| cycle_gpio
+    boot -->|initializes| i2c
+    boot -->|initializes| adc_reader
+    boot -->|initializes| timer_node
+    boot --> green_gpio
+    boot --> red_gpio
+    boot --> buzzer_gpio
+    dg_acquire -->|reads| current_gpio
+    dg_acquire -->|reads| rpm_gpio

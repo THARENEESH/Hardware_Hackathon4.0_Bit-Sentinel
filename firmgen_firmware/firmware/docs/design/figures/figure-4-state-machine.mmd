@@ -1,0 +1,29 @@
+flowchart LR
+    state_entry(("dg_process_task entry<br/>start of cycle"))
+    state_f1("Task dg_process_task<br/>firmware/platforms/esp32/drillguard_port.c:273")
+    state_f2("dg_init#40;&context#41;<br/>firmware/platforms/esp32/drillguard_port.c:276")
+    state_f3("Loop forever<br/>firmware/platforms/esp32/drillguard_port.c:278")
+    state_f4{"#40;xQueueReceive#40;sample_queue, &re… — firmware/platforms/esp32/drillguard_port.c:280"}
+    state_f5{"#40;prior_drops != sample_drops#41; — firmware/platforms/esp32/drillguard_port.c:281"}
+    state_f6("dg_feed#40;&context#41;<br/>firmware/platforms/esp32/drillguard_port.c:282")
+    state_f7{"#40;xQueueReceive#40;command_queue, &c… — firmware/platforms/esp32/drillguard_port.c:285"}
+    state_f8("dg_command#40;&context#41;<br/>firmware/platforms/esp32/drillguard_port.c:286")
+    state_f9("snprintf#40;ack.text#41;<br/>firmware/platforms/esp32/drillguard_port.c:288")
+    state_f10{"#40;length #lt; 0 #124;#124; #40;size_t#41;length #gt;=… — firmware/platforms/esp32/drillguard_port.c:289"}
+    state_f11{"#40;xQueueOverwrite#40;snapshot_queue,… — firmware/platforms/esp32/drillguard_port.c:293"}
+    state_f12(("ESP_LOGE#40;TAG#41;<br/>firmware/platforms/esp32/drillguard_port.c:293"))
+    state_f13{"#40;context.result.cycle_event && x… — firmware/platforms/esp32/drillguard_port.c:294"}
+    state_entry --> state_f1
+    state_f1 --> state_f2
+    state_f2 --> state_f3
+    state_f3 --> state_f4
+    state_f4 -->|yes| state_f5
+    state_f5 --> state_f6
+    state_f6 --> state_f7
+    state_f7 -->|yes| state_f8
+    state_f8 --> state_f9
+    state_f9 --> state_f10
+    state_f10 --> state_f11
+    state_f11 -->|yes| state_f12
+    state_f12 --> state_f13
+    state_f13 -.->|next cycle| state_entry

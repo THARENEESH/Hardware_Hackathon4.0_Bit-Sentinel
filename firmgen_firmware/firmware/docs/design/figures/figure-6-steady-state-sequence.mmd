@@ -1,0 +1,40 @@
+sequenceDiagram
+  participant Boot as app_main and app_start
+  participant Port as DrillGuard ESP32 runtime
+  participant Timer as Sample timer
+  participant Acquire as dg_acquire task
+  participant Sensors as ADC, GPIO, and MPU
+  participant RPM as RPM edge capture
+  participant Process as dg_process task
+  participant Analysis as dg_feed analysis
+  participant Indication as LEDs and buzzer
+  participant OLED as I2C OLED
+  participant Comms as dg_comms task
+  participant USB as USB Serial/JTAG
+
+  Boot->>Port: Start runtime with drillguard_port_start
+  Port->>Acquire: Create acquisition task
+  Port->>Process: Create processing task
+  Port->>Comms: Create communications task
+  loop Sample timer notifications at APP_SAMPLE_US 5000
+    Timer->>Acquire: Notify acquisition task
+    RPM-->>Acquire: Provide captured pulse period
+    Acquire->>Sensors: Read ADC channel 0 and cycle GPIO 6
+    Acquire->>Sensors: Read MPU acceleration over I2C GPIO 8 and 9
+    Acquire->>Process: Queue timestamped sample
+    Process->>Analysis: Call dg_feed with sample
+    Analysis-->>Process: Update calibration, features, and machine state
+    Process-->>Acquire: Publish latest result snapshot
+    Acquire->>Acquire: Check sample validity, freshness, and current limit
+    alt Safety condition fails or result is stale
+      Acquire->>Indication: Assert abnormal alarm outputs
+    else Sample and result pass checks
+      Acquire->>Indication: Drive outputs from result state
+    end
+    opt OLED ready for update
+      Acquire->>OLED: Send display position or frame chunk over I2C
+    end
+    opt USB command or telemetry work
+      Comms->>USB: Read command and write acknowledgment or telemetry
+    end
+  end
