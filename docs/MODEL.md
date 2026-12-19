@@ -6,6 +6,25 @@
 - **Dataset:** `drillguard_v2_1500.csv` (1,500 rows, 8 columns)
 - **Train / Test Split:** 80% train (1,200) / 20% test (300), stratified
 
+## 2. Random Forest Architecture
+
+```mermaid
+flowchart TD
+    A["6 Sensor Features\n(acs_output_mv, current_change_a, gpio_voltage_mv, rpm, vibration_rms, temperature)"] --> B["Preprocessing Pipeline\n(Median Imputation + Quantile Clipping)"]
+    B --> C["Random Forest Ensemble\n(100 Decision Trees, max_depth=10, balanced weights)"]
+    C --> D1["Tree 1"]
+    C --> D2["Tree 2"]
+    C --> D3["... Tree 100"]
+    D1 --> E["Majority Vote & Class Probabilities"]
+    D2 --> E
+    D3 --> E
+    E --> F["Predicted Class + Confidence\n0: Normal | 1: Moderate_Blunt | 2: Warning_Broken"]
+```
+
+- **Preprocessing:** Missing-value median imputation (`SimpleImputer`) and training-set quantile clipping (`0.5%`–`99.5%`) to prevent outlier distortion.
+- **Ensemble:** 100 decision trees (`n_estimators=100`, `max_depth=10`, `min_samples_split=5`, `min_samples_leaf=2`, `class_weight="balanced"`, `random_state=42`).
+- **Output:** Predicted class (`0`, `1`, `2`) plus per-class probabilities (`predict_proba`) for dashboard confidence scoring.
+
 ## 2. Input Features (6)
 
 | Feature | Unit | Description |
