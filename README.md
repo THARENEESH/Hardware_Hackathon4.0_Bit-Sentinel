@@ -56,12 +56,15 @@ bit-sentinel/
 │   │   ├── HARDWARE_ARCHITECTURE.md  # Hardware & system data flow + repository structure
 │   │   └── MODEL_ARCHITECTURE.md     # Random Forest architecture, features, metrics & artifacts
 │   ├── video/
+│   │   ├── Z_WARRIORS_Drill_Bit_Demo_2m30s.mp4
 │   │   └── demonstration_video.mp4
 │   ├── hardware/
-│   │   └── kicad/
-│   │       ├── bit_sentinel.kicad_pcb
-│   │       └── bit_sentinel.kicad_sch
+│   │   ├── kicad/
+│   │   │   ├── bit_sentinel.kicad_pcb
+│   │   │   └── bit_sentinel.kicad_sch
+│   │   └── gerbers/               # 11 Gerber & drill files (*.gbr, *.gbrjob)
 │   └── images/
+│       ├── firmgen_task_list.jpg  # FirmGen 10/10 task list screenshot
 │       ├── prototype/
 │       │   ├── hardware_setup_1.jpg
 │       │   ├── hardware_setup_2.jpg
