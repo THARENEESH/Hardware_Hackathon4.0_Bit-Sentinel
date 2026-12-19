@@ -36,4 +36,4 @@
 
 ## 3. Demo Video
 
-- **[Drill_Bit_Wear_Breakage_Demo_10min.mp4](video/Drill_Bit_Wear_Breakage_Demo_10min.mp4)** — 10-minute end-to-end demonstration of Bit Sentinel drill-bit wear and breakage detection.
+- **[demonstration_video.mp4](../video/demonstration_video.mp4)** — 10-minute end-to-end demonstration of Bit Sentinel drill-bit wear and breakage detection.

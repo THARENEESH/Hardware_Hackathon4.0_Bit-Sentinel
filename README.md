@@ -56,7 +56,7 @@ bit-sentinel/
 │   │   ├── HARDWARE_ARCHITECTURE.md  # Hardware & system data flow + repository structure
 │   │   └── MODEL_ARCHITECTURE.md     # Random Forest architecture, features, metrics & artifacts
 │   ├── video/
-│   │   └── Drill_Bit_Wear_Breakage_Demo_10min.mp4
+│   │   └── demonstration_video.mp4
 │   ├── hardware/
 │   │   └── kicad/
 │   │       ├── bit_sentinel.kicad_pcb
