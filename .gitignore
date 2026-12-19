@@ -2,3 +2,5 @@
 __pycache__/
 *.pyc
 serviceAccountKey.json
+secrets.h
+drillguard_firebase/secrets.h

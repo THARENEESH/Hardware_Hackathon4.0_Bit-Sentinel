@@ -1,0 +1,17 @@
+Item,Designators,Component,Value_Spec,Package_Interface,Qty,Notes
+1,U1,PCBCUPID Glyph ESP32-S3,"ESP32-S3 dev board, 3.3V logic, Wi-Fi",ESP32_S3_Module,1,"Main controller, 200 Hz acquisition, DFT, OLED/LED/buzzer, Firebase RTDB"
+2,M1,MPU-6050 Accelerometer/Gyro (SEN0142 / GY-521),"3-axis MEMS accelerometer, I2C 0x68, +/-4g",PinHeader_1x05_P2.54mm_Vertical (GPIO8/GPIO9),1,"Spindle vibration RMS, peak, kurtosis, crest factor, FFT peak, tilt"
+3,U3,ACS712 5A Current Sensor Module,"Hall-effect 185 mV/A, +5V supply",PinHeader_1x05_P2.54mm_Vertical (GPIO1 via 1:2 divider),1,"Inline motor current sensing (IP+/IP- external DC motor path)"
+4,IR1,FC-51 IR Reflective Sensor Module,"Active-LOW digital output, 3.3V",PinHeader_1x03_P2.54mm_Vertical (GPIO7),1,Spindle RPM pulse counting
+5,IR2 (Optional),FC-51 IR Reflective Sensor Module,"Active-LOW digital output, 3.3V",GPIO6 (spare header),0-1,"Optional Z-axis cycle timing (load_proxy fallback if omitted)"
+6,U2,0.96-inch I2C OLED Display (DM-OLED096-636),"128x64 SSD1306, I2C 0x3C/0x3D, 3.3V",PinHeader_1x04_P2.54mm_Vertical (GPIO8/GPIO9),1,"Local RPM, hole count, vibration, current & Firebase status"
+7,D1,Green Indicator LED,3.3V status LED (Healthy),LED_0603_1608Metric (GPIO15 via R1),1,Local healthy indicator
+8,D2,Red Indicator LED,3.3V status LED (Alert),LED_0603_1608Metric (GPIO16 via R2),1,Local danger/abnormal indicator
+9,BZ1,Buzzer,3.3V-5V buzzer,PinHeader_1x02_P2.54mm_Vertical,1,Audible warning driven by Q1
+10,Q1,BC847BLT1G NPN Transistor,"45V 100mA NPN BJT",SOT-23 (GPIO17 -> R4 -> Base),1,Low-side buzzer driver
+11,"R1, R2",Resistor,470 Ohm,R_0603_1608Metric,2,LED current-limiting resistors for D1 and D2
+12,"R3, R5",Resistor,10 kOhm,R_0603_1608Metric,2,"1:2 voltage divider for ACS712 OUT -> GPIO1"
+13,R4,Resistor,2.2 kOhm,R_0603_1608Metric,1,Base resistor for Q1 BC847BLT1G
+14,PCB1,Custom 2-Layer Carrier PCB,"90.0 x 50.0 x 1.6 mm FR-4",Custom KiCad PCB,1,"47 THT pads, 17 SMD pads, 13 vias"
+15,Enclosure,Laser-Cut Acrylic Enclosure (DrillGuard_Fab_CutOnly.dxf),3.0 mm Acrylic,Outer 97 x 58 x 50 mm,1,"6 interlocking panels with sensor/OLED/USB-C/buzzer cutouts"
+16,Retention Kit,3D-Printed Pads & Keeper Tabs (DrillGuard_Retention_Hardware_3DPrint.stl),PLA/PETG,Plate 66.0 x 35.8 x 3.0 mm,1,"12x Corner Pads + 2x T-Shaped Keeper Tabs"
