@@ -1,5 +1,7 @@
 # Bit Sentinel — CNC Drill Bit Wear & Breakage Detection
 
+> *Real-time edge sensing and predictive intelligence—stopping drill failures before they happen.*
+
 **Bit Sentinel** is an industrial IoT predictive maintenance system for PCB and CNC drilling machines. It combines real-time ESP32-S3 sensor telemetry, Firebase Realtime Database, a trained Random Forest classifier (`drill_model.pkl`), and a live web dashboard to detect drill-bit wear and breakage before catastrophic failure.
 
 ---
