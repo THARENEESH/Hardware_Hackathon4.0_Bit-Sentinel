@@ -112,7 +112,10 @@ class BridgeHandler(BaseHTTPRequestHandler):
                     if not fb_root:
                         raise ValueError("Empty Firebase database")
                     # Support /sensor_readings (ESP32-S3 push keys), /sensors.json, or root hole_*
-                    if "sensor_readings" in fb_root and isinstance(fb_root["sensor_readings"], dict):
+                    if "DRILLGUARD" in fb_root and isinstance(fb_root["DRILLGUARD"], dict) and "latest" in fb_root["DRILLGUARD"]:
+                        fb = fb_root["DRILLGUARD"]["latest"]
+                        latest_key = str(fb.get("timestamp", fb.get("hole", "latest")))
+                    elif "sensor_readings" in fb_root and isinstance(fb_root["sensor_readings"], dict):
                         sr = fb_root["sensor_readings"]
                         latest_key = sorted(sr.keys())[-1]
                         fb = sr[latest_key]
@@ -132,6 +135,7 @@ class BridgeHandler(BaseHTTPRequestHandler):
                         float(fb.get("gpio_voltage_mv", 1250.0)),
                         float(fb.get("rpm", 0.0)),
                         float(fb.get("vibration_rms", 0.0)),
+                        float(fb.get("temperature", fb.get("temp_c", fb.get("temperature_c", 36.0)))),
                     ]]
                     row = calibrate_to_company_standards(fb)
                 except Exception as e:
