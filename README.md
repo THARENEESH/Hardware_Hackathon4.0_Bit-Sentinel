@@ -56,9 +56,13 @@ bit-sentinel/
 │   ├── esp32_inference.ino    # ESP32-S3 Arduino sketch
 │   └── drill_model.h          # Exported C model header for on-device inference
 ├── hardware/
-│   ├── HARDWARE_HACKATHON_4.kicad_pcb
-│   ├── HARDWARE_HACKATHON_4.kicad_sch
-│   └── ...                    # Hardware photos & PCB files
+│   ├── kicad/
+│   │   ├── bit_sentinel.kicad_pcb
+│   │   └── bit_sentinel.kicad_sch
+│   └── images/
+│       ├── hardware_setup_1.jpg
+│       ├── hardware_setup_2.jpg
+│       └── hardware_setup_3.jpg
 └── trained_model/
     ├── random_forest_model.pkl
     ├── model_metadata.json
@@ -82,7 +86,7 @@ bit-sentinel/
 | **0.96" OLED Display** | 1 | Local status & readings | I2C (`0x3C`) |
 | **Buzzer + Red/Green LEDs** | 1 set | Local audible & visual alerts | GPIO via BC847 + resistors |
 | **BC847 Transistor + Resistors** | 1 set | Buzzer / LED driver circuit | Discrete |
-| **Custom PCB** | 1 | `HARDWARE_HACKATHON_4.kicad_pcb` | KiCad schematic & layout included |
+| **Custom PCB** | 1 | `hardware/kicad/bit_sentinel.kicad_pcb` | KiCad schematic & layout included |
 
 ### Wiring Summary (ESP32-S3)
 
