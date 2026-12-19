@@ -32,9 +32,8 @@
 | `predict.py` | Standalone CLI prediction script |
 | `trained_model/` | Saved model artifacts, metadata, training report, feature importance plot |
 | `esp32_inference/` | ESP32-S3 Arduino sketch (`esp32_inference.ino`) & C model (`drill_model.h`) |
-| `hardware/` | KiCad PCB/schematic (`hardware/kicad/bit_sentinel.*`) & hardware photos (`hardware/images/`) |
-| `docs/` | Architecture (`ARCHITECTURE.md`) & ML model (`MODEL.md`) documentation |
+| `docs/` | Architecture (`ARCHITECTURE.md`), ML model (`MODEL.md`), demo video, `hardware/`, & `images/` |
 
 ## 3. Demo Video
 
-- **[Drill_Bit_Wear_Breakage_Demo_10min.mp4](../Drill_Bit_Wear_Breakage_Demo_10min.mp4)** — 10-minute end-to-end demonstration of Bit Sentinel drill-bit wear and breakage detection.
+- **[Drill_Bit_Wear_Breakage_Demo_10min.mp4](Drill_Bit_Wear_Breakage_Demo_10min.mp4)** — 10-minute end-to-end demonstration of Bit Sentinel drill-bit wear and breakage detection.

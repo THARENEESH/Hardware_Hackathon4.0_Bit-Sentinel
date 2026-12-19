@@ -53,18 +53,20 @@ bit-sentinel/
 │   └── logo.png               # Dashboard & tab icon logo
 ├── docs/
 │   ├── ARCHITECTURE.md        # System data flow & repository structure
-│   └── MODEL.md               # ML model features, classes, metrics & artifacts
-├── esp32_inference/
-│   ├── esp32_inference.ino    # ESP32-S3 Arduino sketch
-│   └── drill_model.h          # Exported C model header for on-device inference
-├── hardware/
-│   ├── kicad/
-│   │   ├── bit_sentinel.kicad_pcb
-│   │   └── bit_sentinel.kicad_sch
+│   ├── MODEL.md               # ML model features, classes, metrics & artifacts
+│   ├── Drill_Bit_Wear_Breakage_Demo_10min.mp4
+│   ├── hardware/
+│   │   └── kicad/
+│   │       ├── bit_sentinel.kicad_pcb
+│   │       └── bit_sentinel.kicad_sch
 │   └── images/
 │       ├── hardware_setup_1.jpg
 │       ├── hardware_setup_2.jpg
-│       └── hardware_setup_3.jpg
+│       ├── hardware_setup_3.jpg
+│       └── hardware_setup_4.jpg
+├── esp32_inference/
+│   ├── esp32_inference.ino    # ESP32-S3 Arduino sketch
+│   └── drill_model.h          # Exported C model header for on-device inference
 └── trained_model/
     ├── random_forest_model.pkl
     ├── model_metadata.json
@@ -88,7 +90,7 @@ bit-sentinel/
 | **0.96" OLED Display** | 1 | Local status & readings | I2C (`0x3C`) |
 | **Buzzer + Red/Green LEDs** | 1 set | Local audible & visual alerts | GPIO via BC847 + resistors |
 | **BC847 Transistor + Resistors** | 1 set | Buzzer / LED driver circuit | Discrete |
-| **Custom PCB** | 1 | `hardware/kicad/bit_sentinel.kicad_pcb` | KiCad schematic & layout included |
+| **Custom PCB** | 1 | `docs/hardware/kicad/bit_sentinel.kicad_pcb` | KiCad schematic & layout included |
 
 ### Wiring Summary (ESP32-S3)
 
