@@ -156,3 +156,14 @@ Open **`http://localhost:5000`** (ESP32 posts JSON to `POST /api/data`).
 - **Estimated Metrics:** Remaining holes, time-to-blunt, and cut-quality risks (burn, burr, deflection) are heuristic estimates derived from sensor readings—not direct optical inspection.
 - **Single Live Cell:** `DR-01` streams live Firebase/ML telemetry; `DR-02`–`DR-04` in the comparison view are simulated reference cells.
 - **Network Dependency:** Live cloud mode requires active Wi-Fi and Firebase RTDB access; use `app.py` for offline local-network testing.
+
+---
+
+## 7. Deliverables & Media
+
+- **PCB Design (KiCad + Gerbers):** [`docs/hardware/kicad/`](docs/hardware/kicad/) · [`docs/hardware/gerbers/`](docs/hardware/gerbers/)
+- **Firmware:** [`esp32_inference/esp32_inference.ino`](esp32_inference/esp32_inference.ino) · [`esp32_inference/drill_model.h`](esp32_inference/drill_model.h)
+- **Demo Video (2m30s):** [`docs/video/Z_WARRIORS_Drill_Bit_Demo_2m30s.mp4`](docs/video/Z_WARRIORS_Drill_Bit_Demo_2m30s.mp4)
+- **Full Walkthrough Video:** [`docs/video/demonstration_video.mp4`](docs/video/demonstration_video.mp4)
+- **FirmGen Task List:** ![FirmGen Task List](docs/images/firmgen_task_list.jpg)
+- **Hardware & Setup Photos:** [`docs/images/prototype/`](docs/images/prototype/) · [`docs/images/setup/`](docs/images/setup/)
