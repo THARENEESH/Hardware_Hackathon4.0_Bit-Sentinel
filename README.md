@@ -52,8 +52,8 @@ bit-sentinel/
 │   ├── index.html             # Bit Sentinel web dashboard UI
 │   └── logo.png               # Dashboard & tab icon logo
 ├── docs/
-│   ├── ARCHITECTURE.md        # System data flow & repository structure
-│   ├── MODEL.md               # ML model features, classes, metrics & artifacts
+│   ├── HARDWARE_ARCHITECTURE.md  # Hardware & system data flow + repository structure
+│   ├── MODEL_ARCHITECTURE.md     # Random Forest architecture, features, metrics & artifacts
 │   ├── Drill_Bit_Wear_Breakage_Demo_10min.mp4
 │   ├── hardware/
 │   │   └── kicad/
